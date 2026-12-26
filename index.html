@@ -144,6 +144,11 @@ table.tbl tr.grand td.num{color:#fff}
 .def .d-photo{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .thumb{width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#f1f5f9}
 .thumb-wrap{position:relative}
+.photo-cat{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:9px;background:#fff}
+.pc-head{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:7px}
+.pc-title{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.pc-btns{display:flex;gap:6px}
+.pc-grid{display:flex;gap:6px;flex-wrap:wrap}
 .thumb-x{position:absolute;top:-6px;left:-6px;background:var(--red);color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
 
 /* ---------- status card ---------- */
@@ -261,8 +266,8 @@ table.tbl tr.grand td.num{color:#fff}
   .tab .t-full{display:none}
   .tab .t-short{display:inline}
   .app-head h1{font-size:14px}
-  .pdf-page{transform:scale(.42);margin-bottom:-160mm}
-  .pg-wrap.on{padding:6px 0}
+  .pdf-page{zoom:.44;transform:none;margin:0 auto 10px}
+  .pg-wrap.on{padding:6px 0;overflow-x:auto}
 }
 @media print{
   @page{size:A4;margin:0}
@@ -270,7 +275,7 @@ table.tbl tr.grand td.num{color:#fff}
   body > *{display:none !important}
   #print-root{display:block !important}
   .pg-wrap{display:none !important}
-  .pdf-page{margin:0;box-shadow:none;transform:none !important;break-after:page;page-break-after:always}
+  .pdf-page{margin:0;box-shadow:none;transform:none !important;zoom:1 !important;break-after:page;page-break-after:always}
   .pdf-page:last-child{break-after:auto;page-break-after:auto}
   .no-print{display:none !important}
 }
@@ -423,6 +428,14 @@ table.tbl tr.grand td.num{color:#fff}
       </div>
       <div id="defects-editor"></div>
       <div class="alert info" style="margin-top:10px">كل عيب بيتسجل بنوعه ومكانه وشدته. التصنيف بيتحسب من الشدة بقواعد ثابتة، مش باختيار يدوي.</div>
+    </div>
+
+    <div class="card" id="bld-photos-card">
+      <div class="card-head">
+        <div class="card-title"><span class="n">3</span> صور المبنى <span class="pill" id="bphoto-count">0</span></div>
+      </div>
+      <p class="muted" style="margin-bottom:8px">صور عامة للمبنى مقسمة بفئات، وبتظهر في التقرير تحت كل فئة.</p>
+      <div id="bld-photos"></div>
     </div>
 
     <div class="card">
@@ -640,22 +653,62 @@ const DEFECT_TYPES = [
   { key:"structural_settlement", label:"هبوط ملحوظ في الأرضيات أو الأساسات", sev:"structural", unit:"م2", boq:[] },
   { key:"structural_rebar", label:"صدأ شديد وتآكل حديد التسليح", sev:"structural", unit:"م2", boq:["BOQ-03","BOQ-05"] },
   { key:"urgent_plumbing", label:"تسريب أو عطل في الصرف والتغذية", sev:"urgent", unit:"عدد", boq:["BOQ-14","BOQ-15","BOQ-20","BOQ-21A"] },
-  { key:"urgent_waterproof", label:"تلف العزل المائي للحمامات أو دورات المياه", sev:"urgent", unit:"م2", boq:["BOQ-12","BOQ-08","BOQ-09"] },
-  { key:"urgent_roof", label:"تلف بلاط السطح أو العزل الحراري تحته", sev:"urgent", unit:"م2", boq:["BOQ-12","BOQ-13","BOQ-10","BOQ-11"] },
+  { key:"urgent_external_drain", label:"تلف مواسير الصرف الخارجية", sev:"urgent", unit:"م.ط", boq:["BOQ-21A","BOQ-21B"] },
+  { key:"urgent_external_supply", label:"تلف مواسير التغذية الخارجية", sev:"urgent", unit:"م.ط", boq:["BOQ-20"] },
+  { key:"urgent_manholes", label:"تلف غرف التفتيش", sev:"urgent", unit:"عدد", boq:["BOQ-23"] },
+  { key:"urgent_main_drain", label:"تلف خط الصرف الرئيسي", sev:"urgent", unit:"م.ط", boq:["BOQ-21C"] },
+  { key:"urgent_waterproof", label:"تلف طبقات العزل بدورات المياه ووجود تسريب مياه", sev:"urgent", unit:"م2", boq:["BOQ-12","BOQ-08","BOQ-09"] },
+  /* السطح نوع واحد: بلاط السطح وطبقات العزل أسفله بيتسجلوا مع بعض (قرار المستخدم 26/12/2026). */
+  { key:"urgent_roof", label:"تلف بلاط السطح وطبقات العزل أسفله", sev:"urgent", unit:"م2", boq:["BOQ-10","BOQ-11","BOQ-12","BOQ-13"] },
   { key:"urgent_electrical", label:"أعطال أو خطورة في شبكة الكهرباء", sev:"urgent", unit:"مق", boq:["BOQ-24","BOQ-25","BOQ-26"] },
   { key:"urgent_tiles", label:"تكسير واسع في البلاط أو الأرضيات", sev:"urgent", unit:"م2", boq:["BOQ-08","BOQ-10"] },
   { key:"urgent_damp", label:"رطوبة مرتفعة أو أملاح نشطة", sev:"urgent", unit:"م2", boq:["BOQ-03","BOQ-04"] },
   { key:"urgent_doors", label:"تلف الأبواب أو الشبابيك", sev:"urgent", unit:"عدد", boq:["BOQ-06","BOQ-07"] },
+  { key:"urgent_stair_marble", label:"تكسير في رخام درج السلم", sev:"urgent", unit:"م2",
+    /* كتالوج المقايسة المنقول من المنظومة القديمة مفيهوش بند للرخام ولا للسلالم،
+       فمفيش بنود مقترحة هنا لحد ما يتأكد بند من صاحب المرجع. ممنوع اختراع كود. */
+    boq:[] },
+  { key:"urgent_sanitary", label:"تلف الأجهزة الصحية", sev:"urgent", unit:"عدد", boq:["BOQ-16","BOQ-17","BOQ-18"] },
   { key:"moderate_paint", label:"تقشر أو بهتان دهانات الحوائط والأسقف", sev:"moderate", unit:"م2", boq:["BOQ-04"] },
   { key:"moderate_plaster", label:"تلف في بياض المحارة (تقشير أو تعشيش)", sev:"moderate", unit:"م2", boq:["BOQ-01","BOQ-03"] },
+  { key:"moderate_stair_mosaic", label:"تلف موزايكو درج السلم", sev:"moderate", unit:"م2",
+    /* نفس السبب: مفيش بند موزايكو سلالم في الكتالوج القديم (BOQ-11 موزايكو سطح مش سلالم). */
+    boq:[] },
   { key:"moderate_wood", label:"احتياج لضبط أو إصلاح بسيط في النجارة", sev:"moderate", unit:"عدد", boq:["BOQ-06"] },
   { key:"other", label:"عيب آخر (يُكتب نوعه)", sev:"moderate", unit:"عدد", boq:[] }
 ];
 const SEV_LABEL = { structural:"إنشائي", urgent:"عاجل", moderate:"متوسط" };
+const PHOTO_CATS = [
+  { key:"facade", label:"واجهة المبنى" },
+  { key:"entrance", label:"المدخل" },
+  { key:"interior", label:"صور داخلية" },
+  { key:"bathrooms", label:"حمامات ودورات مياه" },
+  { key:"roofs", label:"الأسطح" },
+  { key:"other", label:"أخرى" }
+];
+function photoCatLabel(k){ const c = PHOTO_CATS.find(function(x){ return x.key===k; }); return c ? c.label : "أخرى"; }
 const SEV_ORDER = { structural:1, urgent:2, moderate:3 };
 
+/* السطح نوع واحد (urgent_roof). أي سجل اتسجل وقت ما كان مقسوم لنوعين
+   (urgent_roof_tiles / urgent_roof_insulation) بيترجع للنوع الواحد مع الاحتفاظ
+   بنص العيب الأصلي في typeLabel، فالتقرير والتصدير مش بيضيعوا حاجة. */
+const DEFECT_ALIASES = { urgent_roof_tiles:"urgent_roof", urgent_roof_insulation:"urgent_roof" };
+function resolveTypeKey(key){ return DEFECT_ALIASES[key] || key; }
 function defectType(key){
-  return DEFECT_TYPES.find(function(t){return t.key===key;}) || DEFECT_TYPES[DEFECT_TYPES.length-1];
+  const k = resolveTypeKey(key);
+  return DEFECT_TYPES.find(function(t){return t.key===k;}) || DEFECT_TYPES[DEFECT_TYPES.length-1];
+}
+function migrateDefectKeys(rec){
+  let changed = false;
+  (rec.defects||[]).forEach(function(d){
+    if (DEFECT_ALIASES[d.typeKey]){
+      d.legacyKey = d.typeKey;
+      d.typeKey = DEFECT_ALIASES[d.typeKey];
+      if (!d.typeLabel) d.typeLabel = defectType(d.typeKey).label;
+      changed = true;
+    }
+  });
+  return changed;
 }
 
 /* ---------------- 3. كتالوج المقايسة (منقول بالحرف من المنظومة القديمة) ----------------
@@ -866,6 +919,7 @@ const State = {
   editId: null,
   draftDefects: [],
   draftBoq: [],
+  draftPhotos: [],
   reportId: null,
   filters: { q:"", status:"", gov:"", sector:"" }
 };
@@ -981,6 +1035,10 @@ async function loadAll(){
   State.photos.clear();
   ph.forEach(function(p){ State.photos.set(p.photoId, p.blob); });
   State.records.sort(function(a,b){ return (b.updatedAt||"").localeCompare(a.updatedAt||""); });
+  /* ترحيل مفاتيح العيوب القديمة (urgent_roof) مرة واحدة */
+  const mig = [];
+  State.records.forEach(function(r){ if (migrateDefectKeys(r)) mig.push(r); });
+  if (mig.length){ await dbBulkPut("records", mig); }
 }
 async function saveRecord(rec, action){
   rec.updatedAt = new Date().toISOString();
@@ -1252,12 +1310,14 @@ function startNew(){
   State.editId = null;
   State.draftDefects = [];
   State.draftBoq = [];
+  State.draftPhotos = [];
   const rec = blankRecord();
   fillForm(rec);
   nextReportNo().then(function(r){ if ($("f-report-no") && !$("f-report-no").value) $("f-report-no").value = r.candidate; });
   $("bld-list-card").classList.add("hidden");
   $("bld-form").classList.remove("hidden");
   renderDefectEditor();
+  renderBuildingPhotos();
   renderLiveStatus();
   window.scrollTo(0,0);
 }
@@ -1267,10 +1327,13 @@ function startEdit(id){
   State.editId = id;
   State.draftDefects = (rec.defects||[]).map(function(d){ return Object.assign({}, d); });
   State.draftBoq = (rec.boq||[]).map(function(b){ return Object.assign({}, b); });
+  State.draftPhotos = (rec.photos||[]).filter(function(p){ return State.photos.has(p.photoId); })
+    .map(function(p){ return { photoId:p.photoId, category:p.category||"other" }; });
   fillForm(rec);
   $("bld-list-card").classList.add("hidden");
   $("bld-form").classList.remove("hidden");
   renderDefectEditor();
+  renderBuildingPhotos();
   renderLiveStatus();
   window.scrollTo(0,0);
 }
@@ -1324,6 +1387,8 @@ function renderDefectEditor(){
     return;
   }
   box.innerHTML = State.draftDefects.map(function(d, i){
+    /* نوع مش معروف (سجل قديم أو نوع اتشال): يتعامل كـ«عيب آخر» مع الاحتفاظ بنصه */
+    if (!DEFECT_TYPES.some(function(x){ return x.key === d.typeKey; })){ d.typeKey = "other"; }
     const t = defectType(d.typeKey);
     const url = d.photoId ? photoURL(d.photoId) : "";
     return '<div class="def" data-did="' + esc(d.id) + '">' +
@@ -1331,7 +1396,14 @@ function renderDefectEditor(){
         '<button class="btn sm danger" data-rm="' + esc(d.id) + '">حذف العيب</button></div>' +
       '<div class="grid" style="margin-top:8px">' +
         '<div class="field"><label>نوع العيب</label><select class="d-type">' +
-          DEFECT_TYPES.map(function(x){ return '<option value="' + x.key + '"' + (x.key===d.typeKey?" selected":"") + '>' + esc(x.label) + '</option>'; }).join("") +
+          ["structural","urgent","moderate"].map(function(sev){
+            const items = DEFECT_TYPES.filter(function(x){ return x.sev===sev && x.key!=="other"; });
+            const otherItem = DEFECT_TYPES.filter(function(x){ return x.key==="other"; });
+            const list = sev==="moderate" ? items.concat(otherItem) : items;
+            return '<optgroup label="' + SEV_LABEL[sev] + '">' + list.map(function(x){
+              return '<option value="' + x.key + '"' + (x.key===d.typeKey?" selected":"") + '>' + esc(x.label) + '</option>';
+            }).join("") + '</optgroup>';
+          }).join("") +
         '</select></div>' +
         (d.typeKey==="other" ? '<div class="field"><label>نوع العيب (نص)</label><input class="d-type-text" value="' + esc(d.typeLabel||"") + '" placeholder="اكتب نوع العيب"></div>' : '') +
         '<div class="row-2">' +
@@ -1399,7 +1471,7 @@ function renderDefectEditor(){
 }
 
 /* التقاط صورة لعيب: كاميرا أو معرض */
-let _pickTarget = null;
+let _pickTarget = null, _pickCat = null;
 function ensureFileInputs(){
   if ($("file-cam")) return;
   const cam = document.createElement("input");
@@ -1410,9 +1482,10 @@ function ensureFileInputs(){
   cam.addEventListener("change", handlePickedPhoto);
   gal.addEventListener("change", handlePickedPhoto);
 }
-async function pickPhoto(defectId, useCamera){
+async function pickPhoto(defectId, useCamera, category){
   ensureFileInputs();
-  _pickTarget = defectId;
+  _pickTarget = defectId || null;
+  _pickCat = category || null;
   const inp = $(useCamera ? "file-cam" : "file-gal");
   inp.value = "";
   inp.click();
@@ -1420,18 +1493,58 @@ async function pickPhoto(defectId, useCamera){
 async function handlePickedPhoto(ev){
   const files = Array.from(ev.target.files || []);
   if (!files.length) return;
-  const did = _pickTarget;
+  const did = _pickTarget, cat = _pickCat;
+  _pickTarget = null; _pickCat = null;
   try {
     toast("جاري ضغط الصورة…");
     for (let i=0;i<files.length;i++){
-      const pid = await addPhoto(files[i], State.editId||"", "defect", did);
-      const d = State.draftDefects.find(function(x){ return x.id===did; });
-      if (d && !d.photoId) d.photoId = pid;
-      else if (!did) { /* صورة عامة */ State.generalPhotos = (State.generalPhotos||[]).concat([pid]); }
+      if (did){
+        const pid = await addPhoto(files[i], State.editId||"", "defect", did);
+        const d = State.draftDefects.find(function(x){ return x.id===did; });
+        if (d && !d.photoId) d.photoId = pid;
+      } else {
+        const pid = await addPhoto(files[i], State.editId||"", cat||"other", "");
+        State.draftPhotos.push({ photoId:pid, category: cat||"other" });
+      }
     }
     renderDefectEditor();
+    renderBuildingPhotos();
     toast("تمت إضافة الصورة", "ok");
   } catch(e){ toast("تعذر إضافة الصورة: " + e.message, "err"); }
+}
+
+/* صور المبنى بالفئات */
+function renderBuildingPhotos(){
+  const box = $("bld-photos");
+  if (!box) return;
+  const total = State.draftPhotos.length;
+  const cnt = $("bphoto-count"); if (cnt) cnt.textContent = fmtNum(total);
+  box.innerHTML = PHOTO_CATS.map(function(cat){
+    const items = State.draftPhotos.filter(function(p){ return p.category===cat.key; });
+    return '<div class="photo-cat" data-cat="' + cat.key + '">' +
+      '<div class="pc-head"><div class="pc-title">' + esc(cat.label) + ' <span class="pill">' + fmtNum(items.length) + '</span></div>' +
+        '<div class="pc-btns"><button class="btn sm" data-pcam="' + cat.key + '">كاميرا</button>' +
+        '<button class="btn sm" data-pgal="' + cat.key + '">من المعرض</button></div></div>' +
+      (items.length ? '<div class="pc-grid">' + items.map(function(p){
+          return '<div class="thumb-wrap"><img class="thumb" src="' + photoURL(p.photoId) + '" alt="">' +
+            '<button class="thumb-x" data-pdel="' + esc(p.photoId) + '">×</button></div>';
+        }).join("") + '</div>' : '<div class="muted" style="font-size:11.5px">مفيش صور في الفئة دي.</div>') +
+    '</div>';
+  }).join("");
+  Array.from(box.querySelectorAll("[data-pcam]")).forEach(function(b){
+    b.addEventListener("click", function(){ pickPhoto(null, true, b.getAttribute("data-pcam")); });
+  });
+  Array.from(box.querySelectorAll("[data-pgal]")).forEach(function(b){
+    b.addEventListener("click", function(){ pickPhoto(null, false, b.getAttribute("data-pgal")); });
+  });
+  Array.from(box.querySelectorAll("[data-pdel]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      const pid = b.getAttribute("data-pdel");
+      deletePhoto(pid);
+      State.draftPhotos = State.draftPhotos.filter(function(p){ return p.photoId!==pid; });
+      renderBuildingPhotos();
+    });
+  });
 }
 
 /* الحالة الحيّة */
@@ -1465,7 +1578,8 @@ async function saveBuilding(){
   rec.status = cls.status;
   rec.statusReasons = cls.reasons;
   rec.boq = State.draftBoq.map(function(b){ return Object.assign({}, b); });
-  rec.photos = (rec.photos||[]).filter(function(p){ return State.photos.has(p.photoId); });
+  rec.photos = State.draftPhotos.filter(function(p){ return State.photos.has(p.photoId); })
+    .map(function(p, i){ return { photoId:p.photoId, category:p.category||"other", seq:i }; });
   if (!rec.id) rec.id = uid("bld");
   /* ربط صور العيوب بالسجل */
   const isNew = !State.records.some(function(r){ return r.id===rec.id; });
@@ -1476,7 +1590,11 @@ async function saveBuilding(){
     const blob = State.photos.get(d.photoId);
     if (!blob) return Promise.resolve();
     return dbPut("photos", { photoId:d.photoId, recordId:rec.id, category:"defect", defectId:d.id, blob:blob, ts:new Date().toISOString() });
-  });
+  }).concat(rec.photos.map(function(p){
+    const blob = State.photos.get(p.photoId);
+    if (!blob) return Promise.resolve();
+    return dbPut("photos", { photoId:p.photoId, recordId:rec.id, category:p.category||"other", defectId:"", blob:blob, ts:new Date().toISOString() });
+  }));
   await Promise.all(jobs);
   if (!isNew) await logChange("update", rec.id, rec.name, "تعديل: " + fmtNum(rec.defects.length) + " عيب، مقايسة " + money(boqTotals(rec).grand));
   else await logChange("create", rec.id, rec.name, "إنشاء سجل جديد — " + STATUS_META[rec.status].short);
@@ -1715,7 +1833,12 @@ async function doDelete(id){
   const rec = State.records.find(function(r){ return r.id===id; });
   if (!rec) return;
   const photos = [];
-  (rec.defects||[]).forEach(function(d){ if (d.photoId && State.photos.get(d.photoId)) photos.push({ photoId:d.photoId, blob:State.photos.get(d.photoId) }); });
+  (rec.defects||[]).forEach(function(d){
+    if (d.photoId && State.photos.get(d.photoId)) photos.push({ photoId:d.photoId, blob:State.photos.get(d.photoId), category:"defect", defectId:d.id });
+  });
+  (rec.photos||[]).forEach(function(p){
+    if (p.photoId && State.photos.get(p.photoId)) photos.push({ photoId:p.photoId, blob:State.photos.get(p.photoId), category:p.category||"other", defectId:"" });
+  });
   const item = { id:rec.id, record:rec, photos:photos, deletedAt:new Date().toISOString() };
   await dbPut("trash", item);
   State.trash.unshift(item);
@@ -1751,7 +1874,9 @@ async function restoreTrash(tid){
   const rec = it.record;
   rec.updatedAt = new Date().toISOString();
   await dbPut("records", rec);
-  await dbBulkPut("photos", (it.photos||[]).map(function(p){ return { photoId:p.photoId, recordId:rec.id, blob:p.blob }; }));
+  await dbBulkPut("photos", (it.photos||[]).map(function(p){
+    return { photoId:p.photoId, recordId:rec.id, category:p.category||"defect", defectId:p.defectId||"", blob:p.blob };
+  }));
   (it.photos||[]).forEach(function(p){ State.photos.set(p.photoId, p.blob); });
   State.records.unshift(rec);
   State.trash = State.trash.filter(function(x){ return x.id!==tid; });
@@ -2442,6 +2567,18 @@ async function handleIntakeFiles(ev){
         if (typeKey === "other" && nt){
           DEFECT_TYPES.forEach(function(t){ if (t.key!=="other" && nt.indexOf(normAr(t.label).slice(0,14))>=0) typeKey = t.key; });
         }
+        /* أسماء أنواع قديمة اتقسمت أو اتغيرت */
+        if (typeKey === "other" && nt){
+          const LEGACY_LABELS = {
+            "تلف بلاط السطح أو العزل الحراري تحته":"urgent_roof",
+            "تلف بلاط السطح":"urgent_roof",
+            "تلف طبقات العزل أسفل بلاط السطح":"urgent_roof",
+            "تلف العزل المائي للحمامات أو دورات المياه":"urgent_waterproof"
+          };
+          Object.keys(LEGACY_LABELS).forEach(function(lbl){
+            if (normAr(lbl) === nt) typeKey = LEGACY_LABELS[lbl];
+          });
+        }
         if (typeKey === "other" && typeText) unknownTypes++;
         const sevText = normAr(r[iSev]);
         let sev = null;
@@ -2598,7 +2735,7 @@ async function buildBackupObject(){
   const trash = [];
   for (const it of State.trash){
     trash.push({ id:it.id, deletedAt:it.deletedAt, record:it.record,
-      photos: (it.photos||[]).map(function(p){ return { photoId:p.photoId, type:p.blob.type||"image/jpeg" }; }) });
+      photos: (it.photos||[]).map(function(p){ return { photoId:p.photoId, type:p.blob.type||"image/jpeg", category:p.category||"defect", defectId:p.defectId||"" }; }) });
   }
   const trashPhotos = [];
   for (const it of State.trash){
@@ -2650,7 +2787,7 @@ async function applyBackup(obj, mode){
       const found = (obj.trashPhotos||[]).find(function(t){ return t.photoId===p.photoId; });
       let blob = null;
       try { blob = found ? dataURLtoBlob(found.data) : null; } catch(e){}
-      return { photoId:p.photoId, blob:blob };
+      return { photoId:p.photoId, blob:blob, category:p.category||"defect", defectId:p.defectId||"" };
     }).filter(function(p){ return p.blob; });
     const item = { id:it.id, record:it.record, deletedAt:it.deletedAt, photos:photos };
     await dbPut("trash", item);
@@ -2965,9 +3102,15 @@ function paginateReport(rec){
   const defs = rec.defects || [];
 
   /* صفحة 1: الغلاف والبيانات */
+  let sec = 1;
+  function secTitle(txt){
+    const h = '<h3>' + sec + '. ' + txt + '</h3>';
+    sec++;
+    return h;
+  }
   addBlock('<h2>' + esc(rec.name || "بدون اسم") + '</h2>');
   addBlock('<div style="margin-bottom:6pt"><span class="p-badge">' + esc(meta.label) + '</span></div>');
-  addBlock('<h3>1. البيانات التعريفية</h3>');
+  addBlock(secTitle('البيانات التعريفية'));
   addBlock('<div class="p-kv">' +
     kvRow("الجهة / المصلحة", rec.entity) + kvRow("القطاع", rec.sector) +
     kvRow("الإدارة المركزية", rec.central) + kvRow("الإدارة العامة", rec.general) +
@@ -2978,12 +3121,12 @@ function paginateReport(rec){
     kvRow("تاريخ المعاينة", fmtDate(rec.inspectionDate)) + kvRow("رقم التقرير", rec.reportNo) +
     '</div>');
   if (rec.desc) addBlock('<h3>الوصف العام</h3><div style="font-size:9.4pt">' + esc(rec.desc) + '</div>');
-  addBlock('<h3>2. التصنيف وأسبابه</h3>');
+  addBlock(secTitle('التصنيف وأسبابه'));
   addBlock('<div style="font-size:9.4pt;margin-bottom:4pt">' + esc(meta.desc) + '</div>');
   addBlock('<ul style="font-size:9.4pt;margin:0;padding-inline-start:14pt">' + reasons.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + '</ul>');
 
   /* العيوب */
-  addBlock('<h3>3. سجل العيوب (' + fmtNum(defs.length) + ')</h3>');
+  addBlock(secTitle('سجل العيوب (' + fmtNum(defs.length) + ')'));
   if (defs.length){
     addTable(["م","نوع العيب","الموقع","الشدة","الكمية","ملاحظة"],
       defs.map(function(d, i){
@@ -2999,7 +3142,7 @@ function paginateReport(rec){
   /* الصور */
   const withPhotos = defs.filter(function(d){ return d.photoId && State.photos.has(d.photoId); });
   if (withPhotos.length){
-    addBlock('<h3>4. التوثيق المصوّر (' + fmtNum(withPhotos.length) + ' صورة)</h3>');
+    addBlock(secTitle('توثيق العيوب بالصور (' + fmtNum(withPhotos.length) + ' صورة)'));
     for (let i=0; i<withPhotos.length; i+=6){
       const group = withPhotos.slice(i, i+6);
       const grid = document.createElement("div");
@@ -3013,8 +3156,28 @@ function paginateReport(rec){
     }
   }
 
+  /* صور المبنى بالفئات */
+  const bPhotos = (rec.photos || []).filter(function(p){ return p.photoId && State.photos.has(p.photoId); });
+  if (bPhotos.length){
+    addBlock(secTitle('صور المبنى (' + fmtNum(bPhotos.length) + ' صورة)'));
+    PHOTO_CATS.forEach(function(cat){
+      const items = bPhotos.filter(function(p){ return (p.category||"other")===cat.key; });
+      if (!items.length) return;
+      addBlock('<div style="font-size:9.6pt;font-weight:800;margin:7pt 0 3pt;border-inline-start:3pt solid #0f172a;padding-inline-start:5pt">' + esc(cat.label) + ' (' + fmtNum(items.length) + ')</div>');
+      for (let i=0; i<items.length; i+=6){
+        const group = items.slice(i, i+6);
+        const grid = document.createElement("div");
+        grid.className = "p-photos";
+        grid.innerHTML = group.map(function(p){
+          return '<div class="p-photo"><img src="' + photoURL(p.photoId) + '" alt=""><div class="cap">' + esc(cat.label) + '</div></div>';
+        }).join("");
+        place(grid);
+      }
+    });
+  }
+
   /* المقايسة */
-  addBlock('<h3>' + (withPhotos.length ? "5" : "4") + '. المقايسة التقديرية</h3>');
+  addBlock(secTitle('المقايسة التقديرية'));
   if (t.rows.length){
     let n = 0;
     const rows = [];
@@ -3055,6 +3218,7 @@ function paginateReport(rec){
 function buildAndShowReport(rec){
   const res = paginateReport(rec);
   $("pg-wrap").innerHTML = res.html;
+  $("pg-wrap").classList.add("on");
   $("print-root").innerHTML = res.html;
   $("pg-count").textContent = res.count + " صفحة A4";
   return res;
