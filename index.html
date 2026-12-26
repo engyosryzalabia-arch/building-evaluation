@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 22V10h4l4 7 4-7h4v12h-3v-7l-3 5h-4l-3-5v7z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<title>منظومة التقييم الفني للمباني — الإصدار الثاني</title>
+<style>
+:root{
+  --navy:#0f172a; --navy-2:#1e293b; --ink:#111827; --muted:#64748b;
+  --line:#dbe2ea; --bg:#f4f6f9; --card:#ffffff;
+  --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+  --org:#c2410c; --org-bg:#fff7ed; --org-line:#fed7aa;
+  --amb:#a16207; --amb-bg:#fefce8; --amb-line:#fde68a;
+  --grn:#047857; --grn-bg:#ecfdf5; --grn-line:#a7f3d0;
+  --gry:#475569; --gry-bg:#f1f5f9; --gry-line:#cbd5e1;
+  --teal:#0f766e; --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px -18px rgba(15,23,42,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Cairo","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.35}
+p{margin:0}
+a{color:var(--teal)}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #0f766e55;border-color:var(--teal)}
+label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px}
+textarea{min-height:64px;resize:vertical}
+table{border-collapse:collapse;width:100%}
+.hidden{display:none !important}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.app-head{background:var(--navy);color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-top)) ;padding-top:calc(10px + env(safe-area-inset-top))}
+.app-head .row{display:flex;align-items:center;gap:10px}
+.app-head .brand{flex:1;min-width:0}
+.app-head h1{font-size:15px;letter-spacing:.2px}
+.app-head .sub{font-size:11px;color:#94a3b8;margin-top:2px;display:none}
+.badge-ver{font-size:10px;background:#1e293b;color:#7dd3fc;border:1px solid #334155;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.icon-btn{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:10px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0 10px;gap:5px}
+.icon-btn:active{background:#334155}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:0 4px;box-shadow:0 2px 8px -6px rgba(15,23,42,.5)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;scroll-snap-align:center;background:none;border:0;border-bottom:3px solid transparent;padding:0 12px;min-height:46px;font-size:13px;font-weight:700;color:#475569;white-space:nowrap}
+.tab.on{color:var(--teal);border-bottom-color:var(--teal);background:#f0fdfa}
+.tab .t-short{display:none}
+
+/* ---------- layout ---------- */
+main{padding:12px 12px calc(28px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card.tight{padding:0;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+.card-title{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.card-title .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.muted{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr}
+.row-2{display:grid;gap:10px;grid-template-columns:1fr}
+.field{min-width:0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1f2937;font-size:13px;font-weight:700;padding:10px 13px;min-height:42px;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.danger{background:#fff;border-color:#fca5a5;color:var(--red)}
+.btn.ghost{background:#f8fafc}
+.btn.sm{padding:7px 10px;min-height:36px;font-size:12px;border-radius:9px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge.structural{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.badge.urgent{background:var(--org-bg);color:var(--org);border-color:var(--org-line)}
+.badge.moderate{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-line)}
+.badge.good{background:var(--grn-bg);color:var(--grn);border-color:var(--grn-line)}
+.badge.unknown{background:var(--gry-bg);color:var(--gry);border-color:var(--gry-line)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sev-structural{color:var(--red);font-weight:800}
+.sev-urgent{color:var(--org);font-weight:800}
+.sev-moderate{color:var(--amb);font-weight:800}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;gap:9px;grid-template-columns:repeat(2,1fr)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;box-shadow:var(--shadow)}
+.kpi .k-lbl{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .k-val{font-size:19px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.red{border-color:var(--red-line);background:var(--red-bg)}
+.kpi.org{border-color:var(--org-line);background:var(--org-bg)}
+.kpi.amb{border-color:var(--amb-line);background:var(--amb-bg)}
+.kpi.grn{border-color:var(--grn-line);background:var(--grn-bg)}
+.kpi.gry{border-color:var(--gry-line);background:var(--gry-bg)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tbl{font-size:12.5px;min-width:100%}
+table.tbl th,table.tbl td{padding:8px 9px;border-bottom:1px solid #eef2f7;text-align:right;vertical-align:middle}
+table.tbl thead th{background:#f8fafc;font-size:11.5px;color:#475569;font-weight:800;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr.sub td{background:#f8fafc;font-weight:800}
+table.tbl tr.grand td{background:#0f172a;color:#fff;font-weight:800;font-size:13px}
+table.tbl tr.grand td.num{color:#fff}
+.tbl-note{font-size:11.5px;color:var(--muted);padding:6px 9px;background:#fffbeb;border-top:1px solid #fde68a}
+.only-mobile{display:none}
+.boq-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.bc-top{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.bc-n{width:20px;height:20px;border-radius:50%;background:#f1f5f9;color:#475569;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.bc-code{font-size:11px;color:#64748b;font-weight:700;flex:1}
+.bc-total{font-size:12.5px;font-weight:800;color:var(--navy)}
+.bc-name{font-size:12.5px;font-weight:700;margin:5px 0 7px;line-height:1.5}
+.bc-inputs{display:grid;grid-template-columns:1fr 1fr 54px;gap:7px;align-items:end}
+.bc-inputs .field label{font-size:11px;margin-bottom:2px}
+.bc-inputs input{padding:6px 8px;font-size:15px}
+.bc-unit{font-size:12px;color:#475569;padding:7px 0;text-align:center;background:#f8fafc;border:1px solid var(--line);border-radius:9px}
+.bc-del{margin-top:7px}
+.bc-sec{font-size:12px;font-weight:800;color:#475569;background:#f1f5f9;padding:5px 9px;border-radius:8px;margin:10px 0 7px}
+
+/* ---------- record cards (mobile-first list) ---------- */
+.rec-list{display:grid;gap:9px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;box-shadow:var(--shadow);position:relative}
+.rec .r-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rec .r-name{font-weight:800;font-size:14px;line-height:1.4}
+.rec .r-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.rec .r-money{font-size:12.5px;font-weight:800;margin-top:6px;color:var(--navy)}
+.rec .r-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.rec .r-acts .btn{flex:1;min-width:74px}
+
+/* ---------- defect rows ---------- */
+.def{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px}
+.def .d-head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.def .d-title{font-weight:800;font-size:13.5px}
+.def .d-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.def .d-photo{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#f1f5f9}
+.thumb-wrap{position:relative}
+.thumb-x{position:absolute;top:-6px;left:-6px;background:var(--red);color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+
+/* ---------- status card ---------- */
+.status-card{border:2px solid var(--line);border-radius:var(--radius);padding:13px;background:#fff}
+.status-card.structural{border-color:#dc2626;background:var(--red-bg)}
+.status-card.urgent{border-color:#ea580c;background:var(--org-bg)}
+.status-card.moderate{border-color:#ca8a04;background:var(--amb-bg)}
+.status-card.good{border-color:#059669;background:var(--grn-bg)}
+.status-card.unknown{border-color:#94a3b8;background:var(--gry-bg)}
+.status-card h3{font-size:17px;margin-bottom:4px}
+.status-card .why{font-size:12.5px;margin-top:8px}
+.status-card .why ul{margin:4px 0 0;padding-inline-start:18px}
+.status-card .why li{margin-bottom:2px}
+
+/* ---------- misc ---------- */
+.alert{font-size:12.5px;border-radius:10px;padding:9px 11px;border:1px solid;margin-bottom:10px;line-height:1.65}
+.alert.info{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.alert.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.alert.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.alert.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.split{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:11px;background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:#475569;font-weight:700}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 12px}
+.toast{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;padding:11px 14px;border-radius:12px;font-size:13px;z-index:200;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);display:none}
+.toast.on{display:block;animation:tin .18s ease}
+.toast.err{background:#991b1b}
+.toast.ok{background:#065f46}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:150;display:none;padding:10px}
+.modal.on{display:flex;align-items:center;justify-content:center}
+.modal .m-box{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
+.modal .m-box h3{font-size:15px;margin-bottom:8px}
+
+/* ---------- lock screen ---------- */
+#lock-screen{position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#0f172a,#1e293b 60%,#0f766e);color:#fff;display:none;align-items:center;justify-content:center;padding:18px}
+#lock-screen.on{display:flex}
+.lock-box{width:100%;max-width:380px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px;backdrop-filter:blur(6px)}
+.lock-box h2{font-size:17px;margin-bottom:4px}
+.lock-box p{font-size:12.5px;color:#cbd5e1;line-height:1.7}
+.lock-box input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;font-size:16px;margin-top:10px}
+.lock-box input::placeholder{color:#94a3b8}
+.lock-note{font-size:11.5px;color:#fcd34d;background:rgba(252,211,77,.1);border:1px solid rgba(252,211,77,.3);border-radius:10px;padding:8px 10px;margin-top:12px;line-height:1.7}
+.lock-err{color:#fca5a5;font-size:12px;margin-top:8px;min-height:16px}
+
+/* ---------- report pages ---------- */
+#print-root{display:none}
+.pg-wrap{display:none}
+.pg-wrap.on{display:block;background:#e5e7eb;padding:10px 0;margin:0 -12px}
+.pdf-page{width:210mm;min-height:297mm;background:#fff;margin:0 auto 12px;padding:14mm 12mm 18mm;position:relative;box-sizing:border-box;color:#111;font-size:11.5pt;line-height:1.7;box-shadow:0 4px 18px -8px rgba(0,0,0,.35);transform-origin:top center}
+.pdf-page .p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.4pt solid #0f172a;padding-bottom:4pt;margin-bottom:9pt;font-size:8.6pt;color:#334155}
+.pdf-page .p-head b{color:#0f172a;font-size:10pt}
+.pdf-page .p-foot{position:absolute;bottom:7mm;inset-inline:12mm;display:flex;justify-content:space-between;font-size:8.4pt;color:#64748b;border-top:.6pt solid #cbd5e1;padding-top:3pt}
+.pdf-page h2{font-size:14pt;margin:0 0 6pt;color:#0f172a}
+.pdf-page h3{font-size:11pt;margin:10pt 0 5pt;color:#0f172a;background:#f1f5f9;padding:3pt 7pt;border-inline-start:3pt solid #0f172a}
+.pdf-page table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:6pt}
+.pdf-page th,.pdf-page td{border:.6pt solid #94a3b8;padding:3.2pt 4pt;text-align:right;vertical-align:top}
+.pdf-page thead th{background:#e2e8f0;font-size:8.6pt}
+.pdf-page tr{break-inside:avoid;page-break-inside:avoid}
+.pdf-page .p-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.pdf-page .p-photo{border:.6pt solid #cbd5e1;padding:2mm;text-align:center;break-inside:avoid}
+.pdf-page .p-photo img{width:100%;height:38mm;object-fit:cover;display:block}
+.pdf-page .p-photo .cap{font-size:7.4pt;color:#475569;margin-top:1.5mm;line-height:1.4}
+.pdf-page .p-kv{display:grid;grid-template-columns:1fr 1fr;gap:1pt 10pt;font-size:9.4pt;margin-bottom:6pt}
+.pdf-page .p-kv div{border-bottom:.4pt dotted #cbd5e1;padding:2pt 0}
+.pdf-page .p-kv span{color:#64748b;font-size:8.4pt}
+.pdf-page .p-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:12mm;font-size:9pt;text-align:center}
+.pdf-page .p-sign div{border-top:.6pt solid #475569;padding-top:4pt}
+.pdf-page .p-badge{display:inline-block;border:1pt solid #0f172a;border-radius:3pt;padding:2pt 8pt;font-size:9.4pt;font-weight:800}
+
+/* ---------- charts ---------- */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar-row{display:grid;grid-template-columns:1fr 1.15fr 42px;align-items:center;gap:8px}
+.bar-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155;font-size:12px;font-weight:600}
+.bar-track{background:#eef2f7;border-radius:4px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .25s ease}
+.bar-val{font-weight:800;font-variant-numeric:tabular-nums;text-align:left;font-size:12px;color:#0f172a}
+
+/* ---------- map ---------- */
+#map-wrap{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#eef6fb;touch-action:none}
+#map-svg{width:100%;height:auto;max-height:68vh;display:block;cursor:grab}
+.map-layout{display:grid;gap:12px}
+@media (min-width:900px){.map-layout{grid-template-columns:1.4fr .85fr;align-items:start}}
+#map-svg.dragging{cursor:grabbing}
+#map-egypt{fill:#f7f3e3;stroke:#0f172a;stroke-width:1.4;vector-effect:non-scaling-stroke}
+#map-grid line{stroke:#dbe7f0;stroke-width:.6;vector-effect:non-scaling-stroke}
+.map-gov{fill:#94a3b8}
+.map-gov-lbl{font-size:9px;fill:#64748b;paint-order:stroke;stroke:#fff;stroke-width:2.4px}
+.map-marker{cursor:pointer;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.map-marker.sel{stroke:#0f172a;stroke-width:2.6}
+#map-pop{position:absolute;display:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px -12px rgba(15,23,42,.6);padding:9px 11px;width:min(232px, calc(100% - 16px));max-width:calc(100% - 16px);z-index:20;font-size:12px;box-sizing:border-box}
+#map-pop .mp-top{display:flex;align-items:flex-start;gap:6px}
+#map-pop .mp-name{font-weight:800;font-size:12.5px;line-height:1.4;margin-bottom:2px;flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+#map-pop .mp-meta{color:var(--muted);font-size:11px;margin-bottom:6px;overflow-wrap:anywhere}
+#map-pop .mp-acts{display:flex;gap:5px;flex-wrap:wrap}
+#map-pop .mp-acts .btn{flex:1;min-width:78px;min-height:32px;padding:5px 7px;font-size:11.5px;white-space:nowrap}
+#map-pop .mp-x{flex:0 0 auto;border:0;background:#f1f5f9;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;color:#475569;padding:0}
+
+/* ---------- responsive ---------- */
+@media (min-width:640px){
+  .app-head .sub{display:block}
+  .app-head h1{font-size:17px}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .row-2{grid-template-columns:1fr 1fr}
+  .grid.g2{grid-template-columns:1fr 1fr}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+  main{padding:16px}
+  .modal .m-box{padding:20px}
+}
+@media (max-width:639px){
+  input,select,textarea{font-size:16px}
+  .only-desktop{display:none}
+  .only-mobile{display:block}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:visible;padding:1px;background:var(--line)}
+  .tab{min-height:42px;font-size:11.5px;padding:0 3px;background:#fff;border-bottom-width:3px;white-space:normal;line-height:1.25}
+  .tab .t-full{display:none}
+  .tab .t-short{display:inline}
+  .app-head h1{font-size:14px}
+  .pdf-page{transform:scale(.42);margin-bottom:-160mm}
+  .pg-wrap.on{padding:6px 0}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *{display:none !important}
+  #print-root{display:block !important}
+  .pg-wrap{display:none !important}
+  .pdf-page{margin:0;box-shadow:none;transform:none !important;break-after:page;page-break-after:always}
+  .pdf-page:last-child{break-after:auto;page-break-after:auto}
+  .no-print{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== lock screen ===================== -->
+<div id="lock-screen">
+  <div class="lock-box">
+    <h2>منظومة التقييم الفني للمباني</h2>
+    <p>المنظومة مقفولة. اكتب كلمة السر للدخول.</p>
+    <input type="password" id="lock-pass" placeholder="كلمة السر" autocomplete="current-password">
+    <div class="lock-err" id="lock-err"></div>
+    <button class="btn primary block" id="lock-enter" style="margin-top:10px">فتح</button>
+    <div class="lock-note">القفل بيمنع أي حد يفتح المنظومة من على الجهاز ده، لكنه مش بيشفّر بياناتك. التشفير الحقيقي في ملف النسخة الاحتياطية المشفّر.</div>
+    <button class="btn ghost block" id="lock-forgot" style="margin-top:10px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fca5a5">نسيت كلمة السر</button>
+    <p style="margin-top:8px;font-size:11px;color:#94a3b8">مفيش سيرفر يرجّعها. «نسيت كلمة السر» معناها مسح البيانات المحلية كلها بعد تأكيد مزدوج.</p>
+  </div>
+</div>
+
+<!-- ===================== header ===================== -->
+<header class="app-head">
+  <div class="row">
+    <div class="brand">
+      <h1>التقييم الفني للمباني وحساب المقايسات</h1>
+      <div class="sub">تصنيف واحد لكل المباني — بيانات محفوظة على الجهاز فقط، بدون أي اتصال خارجي</div>
+    </div>
+    <span class="badge-ver">إصدار 2</span>
+    <button class="icon-btn" id="btn-lock" title="قفل المنظومة">قفل</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-view="dash"><span class="t-full">لوحة التحكم</span><span class="t-short">الرئيسية</span></button>
+  <button class="tab" data-view="buildings"><span class="t-full">المباني</span><span class="t-short">المباني</span></button>
+  <button class="tab" data-view="map"><span class="t-full">الخريطة</span><span class="t-short">الخريطة</span></button>
+  <button class="tab" data-view="report"><span class="t-full">التقرير والمقايسة</span><span class="t-short">التقرير</span></button>
+  <button class="tab" data-view="data"><span class="t-full">البيانات والنسخ</span><span class="t-short">البيانات</span></button>
+  <button class="tab" data-view="trash"><span class="t-full">المحذوفات</span><span class="t-short">المحذوفات</span></button>
+  <button class="tab" data-view="log"><span class="t-full">سجل التغييرات</span><span class="t-short">السجل</span></button>
+</nav>
+
+<main>
+<!-- ===================== dashboard ===================== -->
+<section id="view-dash">
+  <div class="card" id="dash-empty" style="display:none">
+    <div class="card-title" style="margin-bottom:6px">لسه مفيش مباني مسجلة</div>
+    <p class="muted" style="margin-bottom:10px">ابدأ بتسجيل أول مبنى: الاسم والجهة والمعاين وتاريخ المعاينة، وبعدها سجّل العيوب بصورة لكل عيب. التصنيف والمقايسة والتقرير بيتبنوا من العيوب.</p>
+    <div class="btn-row">
+      <button class="btn primary" data-goto="buildings" id="dash-start">سجّل أول مبنى</button>
+      <button class="btn" data-goto="data">قالب المعاين والنسخ الاحتياطي</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">الصورة العامة</div>
+      <div class="split">
+        <button class="btn sm" id="dash-refresh">تحديث</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <p class="muted" id="kpi-note" style="margin-top:8px"></p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">التصنيف على مستوى السجل</div>
+      <div class="chart-wrap" id="chart-status"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">أكثر أنواع العيوب تكراراً</div>
+      <div class="chart-wrap" id="chart-defects"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">التوزيع حسب المحافظة</div>
+    <div class="chart-wrap" id="chart-gov"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">التوزيع حسب القطاع</div>
+    <div class="chart-wrap" id="chart-sector"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">آخر المباني المسجلة</div>
+      <button class="btn sm" data-goto="buildings">كل السجل</button></div>
+    <div id="dash-recent" class="rec-list"></div>
+  </div>
+</section>
+
+<!-- ===================== buildings ===================== -->
+<section id="view-buildings" class="hidden">
+  <div class="card" id="bld-list-card">
+    <div class="card-head">
+      <div class="card-title">سجل المباني <span class="pill" id="bld-count">0</span></div>
+      <div class="split">
+        <button class="btn sm primary" id="btn-new-building">+ مبنى جديد</button>
+        <button class="btn sm" id="btn-export-register">تصدير إكسل</button>
+      </div>
+    </div>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field"><label>بحث</label><input id="flt-q" placeholder="اسم المبنى أو رقم التقرير أو المعاين"></div>
+      <div class="field"><label>الحالة</label><select id="flt-status"><option value="">كل الحالات</option></select></div>
+    </div>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field"><label>المحافظة</label><select id="flt-gov"><option value="">كل المحافظات</option></select></div>
+      <div class="field"><label>القطاع</label><select id="flt-sector"><option value="">كل القطاعات</option></select></div>
+    </div>
+    <div id="bld-list" class="rec-list"></div>
+  </div>
+
+  <!-- form -->
+  <div id="bld-form" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="n">1</span> البيانات الإدارية والتعريفية</div>
+        <button class="btn sm" id="btn-cancel-form">رجوع للسجل</button>
+      </div>
+      <div class="grid g2">
+        <div class="field"><label>اسم المبنى *</label><input id="f-name" placeholder="مثال: مبنى الإدارة العامة للري"></div>
+        <div class="field"><label>كود المبنى</label><input id="f-code" placeholder="كود داخلي أو كود الجهة"></div>
+        <div class="field"><label>الجهة / المصلحة</label><input id="f-entity" placeholder="مثال: وزارة الموارد المائية والري"></div>
+        <div class="field"><label>القطاع</label><input id="f-sector" list="dl-sector"></div>
+        <div class="field"><label>الإدارة المركزية</label><input id="f-central"></div>
+        <div class="field"><label>الإدارة العامة</label><input id="f-general"></div>
+        <div class="field"><label>المحافظة</label><input id="f-gov" list="dl-gov"></div>
+        <div class="field"><label>جهة الولاية / التبعية</label><input id="f-authority"></div>
+        <div class="field"><label>اسم المعاين *</label><input id="f-inspector" placeholder="الاسم بالكامل"></div>
+        <div class="field"><label>تاريخ المعاينة *</label><input type="date" id="f-inspection-date"></div>
+        <div class="field"><label>رقم التقرير</label><input id="f-report-no" placeholder="RPT-2026-0001"></div>
+        <div class="field"><label>الإحداثيات</label><input id="f-coords" placeholder="30.0444, 31.2357"></div>
+        <div class="field"><label>عدد الطوابق</label><input type="number" min="0" step="1" id="f-floors"></div>
+        <div class="field"><label>مساحة الدور (م²)</label><input type="number" min="0" step="0.01" id="f-area"></div>
+        <div class="field"><label>ارتفاع الدور (م)</label><input type="number" min="0" step="0.01" id="f-height"></div>
+        <div class="field"><label>الوحدة / الفراغات</label><input id="f-units" placeholder="مثال: مكاتب، دورات مياه، معمل"></div>
+      </div>
+      <div class="field" style="margin-top:10px"><label>وصف عام</label><textarea id="f-desc" placeholder="وصف مختصر لحالة المبنى"></textarea></div>
+      <datalist id="dl-gov"></datalist>
+      <datalist id="dl-sector"></datalist>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="n">2</span> سجل العيوب <span class="pill" id="def-count">0</span></div>
+        <button class="btn sm teal" id="btn-add-defect">+ إضافة عيب</button>
+      </div>
+      <div id="defects-editor"></div>
+      <div class="alert info" style="margin-top:10px">كل عيب بيتسجل بنوعه ومكانه وشدته. التصنيف بيتحسب من الشدة بقواعد ثابتة، مش باختيار يدوي.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">التصنيف الحالي (حيّ)</div>
+      <div id="live-status"></div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:20px">
+      <button class="btn primary" id="btn-save-building" style="flex:1">حفظ المبنى</button>
+      <button class="btn" id="btn-cancel-form-2">إلغاء</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== report & BOQ ===================== -->
+<section id="view-report" class="hidden">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">اختيار المبنى</div>
+      <button class="btn sm primary" id="btn-print">طباعة / PDF</button>
+    </div>
+    <select id="rep-select"></select>
+    <div id="rep-empty" class="empty">سجّل مبنى الأول عشان يظهر هنا.</div>
+  </div>
+
+  <div id="rep-body" class="hidden">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">التصنيف وأسبابه</div>
+      <div id="rep-status"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">العيوب المسجلة <span class="pill" id="rep-def-count">0</span></div>
+        <button class="btn sm" id="btn-rep-edit">تعديل المبنى</button></div>
+      <div id="rep-defects"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">المقايسة التقديرية</div>
+        <div class="split">
+          <button class="btn sm teal" id="btn-suggest-boq">اقترح بنود من العيوب</button>
+          <button class="btn sm" id="btn-export-boq">تصدير المقايسة إكسل</button>
+        </div>
+      </div>
+      <div id="rep-boq"></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn sm" id="btn-add-boq">+ إضافة بند من الكتالوج</button>
+        <button class="btn sm" id="btn-add-boq-custom">+ بند حر</button>
+        <button class="btn sm" id="btn-import-boq">استيراد مقايسة من إكسل</button>
+      </div>
+      <input type="file" id="boq-file" accept=".xlsx,.csv" class="hidden">
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">معاينة التقرير</div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn sm primary" id="btn-preview">توليد المعاينة</button>
+        <span class="muted" id="pg-count"></span>
+      </div>
+      <div class="pg-wrap" id="pg-wrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== data & backups ===================== -->
+<section id="view-data" class="hidden">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">النسخ الاحتياطي</div>
+    <div class="alert warn">النسخة دي فيها كل بياناتك وصورك. احفظها على جهازك أو على درايف.</div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-backup-export">تصدير نسخة احتياطية كاملة</button>
+      <button class="btn" id="btn-backup-import">استيراد نسخة احتياطية</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn teal" id="btn-backup-enc">تصدير نسخة مشفّرة بكلمة سر</button>
+      <button class="btn" id="btn-backup-dec">استيراد نسخة مشفّرة</button>
+    </div>
+    <p class="muted" style="margin-top:8px">النسخة العادية ملف JSON مقروء فيه الصور. النسخة المشفّرة AES-GCM بمفتاح من كلمة السر، ومحدش يقراها من غيرها.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">قالب المعاين واستيراد مخرجاته</div>
+    <p class="muted" style="margin-bottom:10px">نزّل القالب، ابعته للمعاين يملأه، وبعدها استورد ملف الإكسل ومعاه صور العيوب مرة واحدة.</p>
+    <div class="btn-row">
+      <button class="btn" id="btn-template">تنزيل قالب المعاينة (إكسل)</button>
+      <button class="btn primary" id="btn-intake-import">استيراد مخرجات المعاين</button>
+    </div>
+    <input type="file" id="intake-files" multiple accept=".xlsx,.xls,.csv,image/*" class="hidden">
+    <div id="intake-result" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">سجل المباني إكسل (تصدير / استيراد)</div>
+    <p class="muted" style="margin-bottom:10px">نفس أعمدة التصدير بتترجع تقرأ في الاستيراد بالحرف. البنود والصور مكانها النسخة الاحتياطية.</p>
+    <div class="btn-row">
+      <button class="btn" id="btn-import-register">استيراد سجل المباني</button>
+    </div>
+    <input type="file" id="register-file" accept=".xlsx,.csv" class="hidden">
+    <div id="register-result" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px">القفل والمساحة</div>
+    <div class="btn-row">
+      <button class="btn" id="btn-set-pass">تعيين / تغيير كلمة السر</button>
+      <button class="btn danger" id="btn-clear-all">تفريغ السجل</button>
+    </div>
+    <p class="muted" id="storage-line" style="margin-top:8px"></p>
+  </div>
+</section>
+
+<!-- ===================== trash ===================== -->
+<section id="view-trash" class="hidden">
+  <div class="card">
+    <div class="card-head"><div class="card-title">المحذوفات</div>
+      <span class="muted">الحذف بينقل هنا، مش بيضيع</span></div>
+    <div id="trash-list" class="rec-list"></div>
+  </div>
+</section>
+
+<!-- ===================== change log ===================== -->
+<section id="view-log" class="hidden">
+  <div class="card">
+    <div class="card-head"><div class="card-title">سجل التغييرات</div>
+      <select id="log-filter" style="max-width:180px">
+        <option value="">كل الحركات</option>
+        <option value="create">إنشاء</option><option value="update">تعديل</option>
+        <option value="delete">حذف</option><option value="restore">استرجاع</option>
+        <option value="import">استيراد</option><option value="backup">نسخة احتياطية</option>
+        <option value="clear">تفريغ</option><option value="lock">قفل</option>
+      </select></div>
+    <div id="log-list"></div>
+  </div>
+</section>
+
+<!-- ===================== map ===================== -->
+<section id="view-map" class="hidden">
+  <div class="map-layout">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">خريطة المباني <span class="pill" id="map-count">0</span></div>
+      <div class="split">
+        <button class="btn sm" id="map-zoomin">+</button>
+        <button class="btn sm" id="map-zoomout">&#8722;</button>
+        <button class="btn sm" id="map-reset">إعادة الضبط</button>
+      </div>
+    </div>
+    <div class="row-2" style="margin-bottom:8px">
+      <div class="field"><label>بحث</label><input id="map-q" placeholder="اسم المبنى أو المحافظة"></div>
+      <div class="field"><label>الحالة</label><select id="map-status"></select></div>
+    </div>
+    <div id="map-wrap">
+      <svg id="map-svg" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مصر ومبانيها">
+        <g id="map-vp">
+          <g id="map-grid"></g>
+          <path id="map-egypt" d=""></path>
+          <g id="map-govs"></g>
+          <g id="map-markers"></g>
+        </g>
+      </svg>
+      <div id="map-pop"></div>
+      <div id="map-nocoords" class="muted" style="position:absolute;inset-inline-start:8px;bottom:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;display:none"></div>
+    </div>
+    <p class="muted" style="margin-top:8px">الخريطة مرسومة جوه الملف بحدود مصر التقريبية ونقاط المحافظات — مش صور أقمار صناعية ولا خرائط شوارع، فدقتها توضيحية. للنقاط اللي ليها إحداثيات بس.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">لستة المباني على الخريطة</div>
+      <span class="muted">اختار مبنى يزوّم عليه</span></div>
+    <div id="map-list" class="rec-list"></div>
+  </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== modals ===================== -->
+<div class="modal" id="modal"><div class="m-box" id="modal-box"></div></div>
+<div class="modal" id="modal2"><div class="m-box" id="modal2-box"></div></div>
+<div class="toast" id="toast"></div>
+<div id="print-root"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   منظومة التقييم الفني للمباني — إصدار 2
+   ملف واحد. بدون أي مكتبة خارجية وبدون أي طلب شبكة.
+   ===================================================================== */
+
+const APP_VERSION = "2.0.0";
+const DB_NAME = "bld_sys_v2", DB_VER = 1;
+
+/* ------------------------- 1. الحالة الفنية ------------------------- */
+const STATUS_META = {
+  structural: { label:"تحتاج معاينة إنشائية", short:"معاينة إنشائية",
+    desc:"تضرر أعمدة/كمرات، شروخ نافذة أو مائلة، هبوط في الأرضيات، أو صدأ شديد في حديد التسليح.",
+    order:1 },
+  urgent: { label:"حالة عاجلة (تحتاج مقايسة)", short:"عاجلة",
+    desc:"صرف وتغذية، عزل حمامات أو أسطح، كهرباء، تكسير بلاط، رطوبة، أو تلف أبواب وشبابيك.",
+    order:2 },
+  moderate: { label:"حالة متوسطة", short:"متوسطة",
+    desc:"تضرر بسيط غير إنشائي: دهانات أو بياض أو نجارة بسيطة.",
+    order:3 },
+  good: { label:"حالة جيدة", short:"جيدة",
+    desc:"لا يوجد أي ضرر يستدعي تدخلاً.", order:4 },
+  unknown: { label:"غير محدد — يحتاج مراجعة", short:"غير محدد",
+    desc:"الحالة مشتقة من نص غير معروف أو من بيانات ناقصة، ومحتاجة مراجعة بشرية.",
+    order:5 }
+};
+
+/* ------------------------- 2. كتالوج العيوب ------------------------- */
+const DEFECT_TYPES = [
+  { key:"structural_columns", label:"تضرر واضح في الأعمدة أو الكمرات", sev:"structural", unit:"عدد", boq:[] },
+  { key:"structural_cracks", label:"شروخ نافذة أو مائلة في الحوائط الحاملة", sev:"structural", unit:"م.ط", boq:["BOQ-03"] },
+  { key:"structural_settlement", label:"هبوط ملحوظ في الأرضيات أو الأساسات", sev:"structural", unit:"م2", boq:[] },
+  { key:"structural_rebar", label:"صدأ شديد وتآكل حديد التسليح", sev:"structural", unit:"م2", boq:["BOQ-03","BOQ-05"] },
+  { key:"urgent_plumbing", label:"تسريب أو عطل في الصرف والتغذية", sev:"urgent", unit:"عدد", boq:["BOQ-14","BOQ-15","BOQ-20","BOQ-21A"] },
+  { key:"urgent_waterproof", label:"تلف العزل المائي للحمامات أو دورات المياه", sev:"urgent", unit:"م2", boq:["BOQ-12","BOQ-08","BOQ-09"] },
+  { key:"urgent_roof", label:"تلف بلاط السطح أو العزل الحراري تحته", sev:"urgent", unit:"م2", boq:["BOQ-12","BOQ-13","BOQ-10","BOQ-11"] },
+  { key:"urgent_electrical", label:"أعطال أو خطورة في شبكة الكهرباء", sev:"urgent", unit:"مق", boq:["BOQ-24","BOQ-25","BOQ-26"] },
+  { key:"urgent_tiles", label:"تكسير واسع في البلاط أو الأرضيات", sev:"urgent", unit:"م2", boq:["BOQ-08","BOQ-10"] },
+  { key:"urgent_damp", label:"رطوبة مرتفعة أو أملاح نشطة", sev:"urgent", unit:"م2", boq:["BOQ-03","BOQ-04"] },
+  { key:"urgent_doors", label:"تلف الأبواب أو الشبابيك", sev:"urgent", unit:"عدد", boq:["BOQ-06","BOQ-07"] },
+  { key:"moderate_paint", label:"تقشر أو بهتان دهانات الحوائط والأسقف", sev:"moderate", unit:"م2", boq:["BOQ-04"] },
+  { key:"moderate_plaster", label:"تلف في بياض المحارة (تقشير أو تعشيش)", sev:"moderate", unit:"م2", boq:["BOQ-01","BOQ-03"] },
+  { key:"moderate_wood", label:"احتياج لضبط أو إصلاح بسيط في النجارة", sev:"moderate", unit:"عدد", boq:["BOQ-06"] },
+  { key:"other", label:"عيب آخر (يُكتب نوعه)", sev:"moderate", unit:"عدد", boq:[] }
+];
+const SEV_LABEL = { structural:"إنشائي", urgent:"عاجل", moderate:"متوسط" };
+const SEV_ORDER = { structural:1, urgent:2, moderate:3 };
+
+function defectType(key){
+  return DEFECT_TYPES.find(function(t){return t.key===key;}) || DEFECT_TYPES[DEFECT_TYPES.length-1];
+}
+
+/* ---------------- 3. كتالوج المقايسة (منقول بالحرف من المنظومة القديمة) ----------------
+   نفس الأكواد ونفس الأقسام ونفس الوحدات ونفس الأسعار الافتراضية.
+   ملاحظة: الكود BOQ-19 غير موجود في المرجع الأصلي، وتم الاحتفاظ بالفراغ زي ما هو
+   لحد ما يتأكد من صاحب المرجع. مفيش بند مخترع بداله.
+   ------------------------------------------------------------------------------------ */
+const BOQ_CATALOG = [
+  { code:"BOQ-01", cat:"دهانات وبياض", name:"توريد وعمل بياض من مادة مقاومة للعوامل الجوية بطانة وضهارة للواجهات", unit:"م2", rate:200 },
+  { code:"BOQ-02", cat:"دهانات وبياض", name:"توريد وعمل بياض طرطشة ممسوسة تقسيم حجر بطانة وضهارة للأسفال", unit:"م2", rate:150 },
+  { code:"BOQ-03", cat:"دهانات وبياض", name:"توريد وعمل مرمات بياض تخشين مع معالجة الشروخ", unit:"م2", rate:150 },
+  { code:"BOQ-04", cat:"دهانات وبياض", name:"توريد وعمل دهانات بلاستيك نصف لامع", unit:"م2", rate:150 },
+  { code:"BOQ-05", cat:"دهانات وبياض", name:"توريد وعمل بياض من الكيماكزيت للأسقف", unit:"م2", rate:150 },
+  { code:"BOQ-06", cat:"نجارة", name:"تسكيك أبواب وشبابيك خشب مقاسات مختلفة", unit:"عدد", rate:1500 },
+  { code:"BOQ-07", cat:"نجارة", name:"دهان شبابيك حماية والسعر يشمل تغيير الزجاج التالف", unit:"عدد", rate:600 },
+  { code:"BOQ-08", cat:"أرضيات وعزل", name:"توريد وتركيب سيراميك أرضيات", unit:"م2", rate:400 },
+  { code:"BOQ-09", cat:"أرضيات وعزل", name:"توريد وتركيب سيراميك حوائط", unit:"م2", rate:450 },
+  { code:"BOQ-10", cat:"أرضيات وعزل", name:"توريد وصب خرسانة ميول من كسر الطوب والأسمنت", unit:"م2", rate:250 },
+  { code:"BOQ-11", cat:"أرضيات وعزل", name:"توريد وتركيب بلاط موزايكو 30*30*3 سم للسطح", unit:"م2", rate:300 },
+  { code:"BOQ-12", cat:"أرضيات وعزل", name:"توريد وتركيب طبقة عازلة للرطوبة من اللفائف البيتومينية", unit:"م2", rate:220 },
+  { code:"BOQ-13", cat:"أرضيات وعزل", name:"توريد وتركيب طبقة عازلة للحرارة", unit:"م2", rate:150 },
+  { code:"BOQ-14", cat:"صرف وتغذية", name:"توريد وتركيب سيفون أرضية", unit:"عدد", rate:500 },
+  { code:"BOQ-15", cat:"صرف وتغذية", name:"توريد وتركيب محبس بولي بروبيلين دفن", unit:"عدد", rate:500 },
+  { code:"BOQ-16", cat:"صرف وتغذية", name:"توريد وتركيب حمام إفرنجي بصندوق طرد منخفض", unit:"عدد", rate:5000 },
+  { code:"BOQ-17", cat:"صرف وتغذية", name:"توريد وتركيب حوض غسيل أيدي من الصيني شامل الخلاط", unit:"عدد", rate:4500 },
+  { code:"BOQ-18", cat:"صرف وتغذية", name:"توريد وتركيب حوض مطبخ شامل الخلاط", unit:"عدد", rate:4000 },
+  { code:"BOQ-20", cat:"صرف وتغذية", name:"توريد وتركيب مواسير تغذية للمياه 1 بوصة", unit:"م.ط", rate:280 },
+  { code:"BOQ-21", cat:"صرف وتغذية", name:"توريد وتركيب جرجوري صرف مطر", unit:"عدد", rate:1500 },
+  { code:"BOQ-21A", cat:"صرف وتغذية", name:"توريد وتركيب مواسير صرف قطر 2 بوصة", unit:"م.ط", rate:250 },
+  { code:"BOQ-21B", cat:"صرف وتغذية", name:"توريد وتركيب مواسير صرف قطر 3 بوصة", unit:"م.ط", rate:350 },
+  { code:"BOQ-21C", cat:"صرف وتغذية", name:"توريد وتركيب مواسير صرف قطر 4 بوصة", unit:"م.ط", rate:400 },
+  { code:"BOQ-22", cat:"صرف وتغذية", name:"توريد وتركيب جاليتراب", unit:"عدد", rate:1000 },
+  { code:"BOQ-23", cat:"صرف وتغذية", name:"توريد وتركيب غرف تفتيش والسعر يشمل صيانة الخط القديم والتوصيلات اللازمة", unit:"عدد", rate:5000 },
+  { code:"BOQ-24", cat:"كهرباء", name:"مراجعة الوصلات الكهربائية وتغيير جميع لقم المفاتيح والبرايز القديمة والشاسيهات بأخرى جديدة", unit:"مق", rate:30000 },
+  { code:"BOQ-25", cat:"كهرباء", name:"توريد وتركيب دائرة لتغذية 4 مخارج إنارة شاملة الأسلاك", unit:"عدد", rate:650 },
+  { code:"BOQ-26", cat:"كهرباء", name:"توريد وتركيب دائرة لتغذية بريزة 4 مخارج بريزة عادية شاملة الأسلاك", unit:"عدد", rate:750 },
+  { code:"BOQ-27", cat:"كهرباء", name:"توريد وتركيب دائرة بريزة قوى شاملة الأسلاك", unit:"عدد", rate:600 },
+  { code:"BOQ-28", cat:"كهرباء", name:"توريد وتركيب دائرة تكييف شاملة الأسلاك", unit:"عدد", rate:1000 },
+  { code:"BOQ-29", cat:"كهرباء", name:"توريد وتركيب دائرة مخرج نت", unit:"عدد", rate:450 },
+  { code:"BOQ-30", cat:"كهرباء", name:"توريد وتركيب دائرة مخرج جرس", unit:"عدد", rate:400 },
+  { code:"BOQ-31", cat:"كهرباء", name:"توريد وتركيب دائرة مخرج تليفون", unit:"عدد", rate:400 },
+  { code:"BOQ-32", cat:"كهرباء", name:"توريد وتركيب كشافات 120 سم 2 لمبة", unit:"عدد", rate:1500 },
+  { code:"BOQ-33", cat:"كهرباء", name:"توريد وتركيب كشافات 60 سم 2 لمبة", unit:"عدد", rate:900 },
+  { code:"BOQ-34", cat:"كهرباء", name:"توريد وتركيب وتوصيل لوحة عمومية (24 خط بالعمومي) شاملة المفاتيح والبارات النحاس والأرضي", unit:"عدد", rate:15000 },
+  { code:"BOQ-35", cat:"كهرباء", name:"توريد وتركيب وتوصيل لوحة فرعية (24 خط بالعمومي) شاملة المفاتيح والبارات النحاس والأرضي", unit:"عدد", rate:10000 }
+];
+const BOQ_SOURCE = "التكلفة التقديرية للأعمال المطلوبة لعملية صيانة ورفع كفاءة مبنى (معتمدة فقط)";
+BOQ_CATALOG.forEach(function(it,i){ it.sortOrder = i+1; });
+
+function boqItem(code){ return BOQ_CATALOG.find(function(b){return b.code===code;}) || null; }
+function boqCats(){ const seen=[]; BOQ_CATALOG.forEach(function(b){ if(seen.indexOf(b.cat)<0) seen.push(b.cat); }); return seen; }
+
+/* ------------------------- 4. أدوات عامة ------------------------- */
+function $(id){ return document.getElementById(id); }
+function uid(prefix){
+  const rnd = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(2)) : [Date.now()%1e9, Math.random()*1e9];
+  return (prefix||"id") + "-" + Date.now().toString(36) + "-" + rnd[0].toString(36) + rnd[1].toString(36).slice(0,4);
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmtNum(n, dec){
+  const v = Number(n);
+  if (!isFinite(v)) return "0";
+  const d = (dec==null?0:dec);
+  return v.toLocaleString("en-US", { minimumFractionDigits:d, maximumFractionDigits:d });
+}
+function fmtMoney(n){ return fmtNum(Math.round(Number(n)||0)) + " ج.م"; }
+function money(v){ return (v==null) ? "—" : fmtMoney(v); }
+function fmtQty(v, unit){ return (v==null || v==="") ? "—" : (fmtNum(v, (Number(v)%1?2:0)) + (unit ? " " + unit : "")); }
+/* يحوّل أي نص فيه أرقام لو رقم: "120,000" / "300 م²" / "١٢٠" */
+function parseNumberLoose(v){
+  if (v==null || v==="") return 0;
+  if (typeof v === "number") return isFinite(v) ? v : 0;
+  let s = String(v).trim();
+  s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[۰-۹]/g, function(d){ return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); });
+  s = s.replace(/٫/g, ".").replace(/[،,]/g, "").replace(/[^\d.\-]/g, "");
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+/* تطبيع عربي: همزات وتاء مربوطة وياء وأرقام عربية ومسافات */
+function normAr(s){
+  return String(s==null?"":s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+    .replace(/[۰-۹]/g, function(d){ return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+    .replace(/[^\w\u0600-\u06FF]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+/* اسم عمود: تطبيع + شيل أي وحدة بين قوسين + توحيد المسافات */
+function normHeader(s){
+  let t = String(s==null?"":s).replace(/\([^)]*\)/g," ").replace(/\[[^\]]*\]/g," ");
+  t = t.replace(/م²|م2|م٣|م3/g, " ");
+  return normAr(t);
+}
+function todayISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtDate(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear();
+}
+function fmtDateTime(ts){
+  if (!ts) return "—";
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return String(ts);
+  return fmtDate(ts) + " — " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+let toastTimer = null;
+function toast(msg, kind){
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast on" + (kind ? " " + kind : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = "toast"; }, kind==="err"?5200:3200);
+}
+function openModal(html, boxId){
+  const m = $(boxId||"modal"), b = $(boxId?boxId+"-box":"modal-box");
+  b.innerHTML = html; m.classList.add("on");
+  return b;
+}
+function closeModal(boxId){
+  const m = $(boxId||"modal");
+  m.classList.remove("on");
+}
+function on(id, ev, fn){ const el=$(id); if (el) el.addEventListener(ev, fn); }
+
+/* ------------------------- 5. قاعدة البيانات (IndexedDB) ------------------------- */
+let _db = null;
+function dbOpen(){
+  if (_db) return Promise.resolve(_db);
+  return new Promise(function(res, rej){
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = function(e){
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("records")){
+        const st = db.createObjectStore("records", { keyPath:"id" });
+        st.createIndex("status","status"); st.createIndex("gov","gov");
+        st.createIndex("entity","entity"); st.createIndex("updatedAt","updatedAt");
+      }
+      if (!db.objectStoreNames.contains("photos")){
+        const ps = db.createObjectStore("photos", { keyPath:"photoId" });
+        ps.createIndex("recordId","recordId");
+      }
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath:"key" });
+      if (!db.objectStoreNames.contains("trash")) db.createObjectStore("trash", { keyPath:"id" });
+      if (!db.objectStoreNames.contains("changeLog")) db.createObjectStore("changeLog", { keyPath:"id" });
+    };
+    req.onsuccess = function(){ _db = req.result; res(_db); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+function tx(store, mode){
+  return dbOpen().then(function(db){ return db.transaction(store, mode||"readonly").objectStore(store); });
+}
+function dbGetAll(store){
+  return tx(store).then(function(st){
+    return new Promise(function(res,rej){ const r = st.getAll(); r.onsuccess=function(){res(r.result||[]);}; r.onerror=function(){rej(r.error);}; });
+  });
+}
+function dbPut(store, val){
+  return tx(store,"readwrite").then(function(st){
+    return new Promise(function(res,rej){ const r = st.put(val); r.onsuccess=function(){res(val);}; r.onerror=function(){rej(r.error);}; });
+  });
+}
+function dbBulkPut(store, arr){
+  if (!arr || !arr.length) return Promise.resolve();
+  return dbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      const t = db.transaction(store,"readwrite"), st = t.objectStore(store);
+      arr.forEach(function(v){ st.put(v); });
+      t.oncomplete = function(){ res(); }; t.onerror = function(){ rej(t.error); };
+    });
+  });
+}
+function dbDelete(store, key){
+  return tx(store,"readwrite").then(function(st){
+    return new Promise(function(res,rej){ const r = st.delete(key); r.onsuccess=function(){res();}; r.onerror=function(){rej(r.error);}; });
+  });
+}
+function dbClear(store){
+  return tx(store,"readwrite").then(function(st){
+    return new Promise(function(res,rej){ const r = st.clear(); r.onsuccess=function(){res();}; r.onerror=function(){rej(r.error);}; });
+  });
+}
+function dbGet(store, key){
+  return tx(store).then(function(st){
+    return new Promise(function(res,rej){ const r = st.get(key); r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; });
+  });
+}
+function metaGet(key, dflt){
+  return dbGet("meta", key).then(function(r){ return r ? r.value : dflt; });
+}
+function metaSet(key, value){ return dbPut("meta", { key:key, value:value }); }
+
+/* ------------------------- 6. الحالة ------------------------- */
+const State = {
+  records: [],
+  trash: [],
+  log: [],
+  photos: new Map(),     /* photoId -> Blob */
+  urls: new Map(),       /* photoId -> objectURL */
+  view: "dash",
+  editId: null,
+  draftDefects: [],
+  draftBoq: [],
+  reportId: null,
+  filters: { q:"", status:"", gov:"", sector:"" }
+};
+function photoURL(photoId){
+  if (!photoId) return "";
+  if (State.urls.has(photoId)) return State.urls.get(photoId);
+  const blob = State.photos.get(photoId);
+  if (!blob) return "";
+  const u = URL.createObjectURL(blob);
+  State.urls.set(photoId, u);
+  return u;
+}
+function revokeURL(photoId){
+  if (State.urls.has(photoId)){ try{ URL.revokeObjectURL(State.urls.get(photoId)); }catch(e){} State.urls.delete(photoId); }
+}
+function revokeAllURLs(){ Array.from(State.urls.keys()).forEach(revokeURL); }
+
+/* ------------------------- 7. التصنيف (قواعد ثابتة) ------------------------- */
+function classify(defects){
+  const list = Array.isArray(defects) ? defects : [];
+  const reasons = [];
+  if (!list.length) {
+    return { status:"good", reasons:["لا توجد عيوب مسجلة، ولا يوجد ما يستدعي تدخلاً."], counts:{structural:0,urgent:0,moderate:0} };
+  }
+  const counts = { structural:0, urgent:0, moderate:0 };
+  list.forEach(function(d){
+    const sev = d.severity || defectType(d.typeKey).sev;
+    counts[sev] = (counts[sev]||0) + 1;
+  });
+  let status = "good";
+  if (counts.structural > 0) status = "structural";
+  else if (counts.urgent > 0) status = "urgent";
+  else if (counts.moderate > 0) status = "moderate";
+
+  const bySev = { structural:[], urgent:[], moderate:[] };
+  list.forEach(function(d){
+    const sev = d.severity || defectType(d.typeKey).sev;
+    const t = defectType(d.typeKey);
+    const lbl = (d.typeKey==="other" && d.typeLabel) ? d.typeLabel : t.label;
+    (bySev[sev] || bySev.moderate).push(lbl + (d.location ? " — " + d.location : ""));
+  });
+  if (counts.structural) reasons.push("عيب إنشائي (" + counts.structural + "): " + bySev.structural.join(" / ") + ". أي عيب إنشائي بيحوّل المبنى لمعاينة إنشائية قبل أي مقايسة.");
+  if (counts.urgent) reasons.push("عيب عاجل (" + counts.urgent + "): " + bySev.urgent.join(" / ") + ". بيمنع الاستخدام الآمن أو بيزوّد التلف، فالمبنى عاجل ويحتاج مقايسة.");
+  if (counts.moderate) reasons.push("عيب متوسط (" + counts.moderate + "): " + bySev.moderate.join(" / ") + ". تضرر غير إنشائي، بيتم على مرحلة صيانة عادية.");
+  if (status === "good") reasons.push("مفيش أي عيب مسجل يستدعي تدخلاً.");
+  return { status:status, reasons:reasons, counts:counts };
+}
+function statusOf(rec){
+  if (rec && rec.status && STATUS_META[rec.status]) return rec.status;
+  return classify(rec && rec.defects).status;
+}
+
+/* ------------------------- 8. المقايسة ------------------------- */
+function boqRows(rec){
+  const rows = (rec && rec.boq) ? rec.boq : [];
+  return rows.map(function(b){
+    const q = Number(b.qty)||0, r = Number(b.rate)||0;
+    const hasQty = (b.qty !== "" && b.qty != null && isFinite(Number(b.qty)));
+    return { code:b.code, cat:b.cat||"", name:b.name||"", unit:b.unit||"", qty: hasQty ? q : null,
+             rate:r, total: hasQty ? q*r : null, note:b.note||"" };
+  });
+}
+function boqTotals(rec){
+  const rows = boqRows(rec);
+  if (!rows.length && rec && Number(rec.importedTotal) > 0){
+    /* إجمالي جاي من ملف مستورد (سجل إكسل) — منعرضهوش كأنه صفر */
+    const g = Math.round(Number(rec.importedTotal));
+    return { rows:[], sections:[], sub:g, grand:g, imported:true };
+  }
+  const sections = [];
+  rows.forEach(function(r){
+    let s = sections.find(function(x){return x.cat===r.cat;});
+    if (!s){ s = { cat:r.cat, total:null, rows:[] }; sections.push(s); }
+    s.rows.push(r);
+    if (r.total != null) s.total = (s.total == null ? 0 : s.total) + r.total;
+  });
+  const withQty = rows.filter(function(r){ return r.total != null; });
+  const sub = withQty.length ? withQty.reduce(function(a,r){ return a + r.total; }, 0) : null;
+  return { rows:rows, sections:sections, sub:sub, grand:sub };
+}
+function suggestBoq(rec){
+  const out = [], seen = {};
+  (rec.defects||[]).forEach(function(d){
+    const t = defectType(d.typeKey);
+    (t.boq||[]).forEach(function(code){
+      const it = boqItem(code); if (!it) return;
+      if (seen[code] != null){ return; }
+      seen[code] = out.length;
+      out.push({ code:it.code, cat:it.cat, name:it.name, unit:it.unit, qty:"", rate:it.rate });
+    });
+  });
+  return out;
+}
+
+/* ------------------------- 9. سجل التغييرات ------------------------- */
+async function logChange(action, recordId, name, summary){
+  const entry = { id: uid("log"), ts: new Date().toISOString(), action:action, recordId:recordId||"", name:name||"", summary:summary||"" };
+  State.log.unshift(entry);
+  if (State.log.length > 5000) State.log = State.log.slice(0,5000);
+  try { await dbPut("changeLog", entry); } catch(e){}
+  if (State.log.length > 5000) { try { const all = await dbGetAll("changeLog"); } catch(e){} }
+  return entry;
+}
+const ACTION_LABEL = { create:"إنشاء", update:"تعديل", delete:"حذف", restore:"استرجاع", import:"استيراد", backup:"نسخة احتياطية", clear:"تفريغ", lock:"قفل" };
+
+/* ------------------------- 10. تحميل الحالة ------------------------- */
+async function loadAll(){
+  await dbOpen();
+  State.records = await dbGetAll("records");
+  State.trash = await dbGetAll("trash");
+  State.log = (await dbGetAll("changeLog")).sort(function(a,b){ return (b.ts||"").localeCompare(a.ts||""); });
+  const ph = await dbGetAll("photos");
+  State.photos.clear();
+  ph.forEach(function(p){ State.photos.set(p.photoId, p.blob); });
+  State.records.sort(function(a,b){ return (b.updatedAt||"").localeCompare(a.updatedAt||""); });
+}
+async function saveRecord(rec, action){
+  rec.updatedAt = new Date().toISOString();
+  const idx = State.records.findIndex(function(r){ return r.id===rec.id; });
+  if (idx >= 0) State.records[idx] = rec; else State.records.unshift(rec);
+  await dbPut("records", rec);
+  if (action) await logChange(action, rec.id, rec.name, action==="create" ? "تم إنشاء السجل" : "تم حفظ التعديلات");
+  return rec;
+}
+
+/* ------------------------- 11. الصور ------------------------- */
+function compressImage(file, maxDim, quality){
+  maxDim = maxDim || 1280; quality = quality || 0.72;
+  return new Promise(function(res, rej){
+    const reader = new FileReader();
+    reader.onload = function(){
+      const img = new Image();
+      img.onload = function(){
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const scale = Math.min(1, maxDim / Math.max(w,h));
+        w = Math.round(w*scale); h = Math.round(h*scale);
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img, 0, 0, w, h);
+        if (cv.toBlob){
+          cv.toBlob(function(blob){ blob ? res(blob) : rej(new Error("تعذر ضغط الصورة")); }, "image/jpeg", quality);
+        } else { rej(new Error("المتصفح لا يدعم ضغط الصور")); }
+      };
+      img.onerror = function(){ rej(new Error("ملف الصورة غير صالح")); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ rej(new Error("تعذر قراءة الملف")); };
+    reader.readAsDataURL(file);
+  });
+}
+async function addPhoto(file, recordId, category, defectId){
+  const blob = await compressImage(file);
+  const photoId = uid("ph");
+  await dbPut("photos", { photoId:photoId, recordId:recordId||"", category:category||"defect", defectId:defectId||"", blob:blob, name:file.name||"", ts:new Date().toISOString() });
+  State.photos.set(photoId, blob);
+  return photoId;
+}
+async function deletePhoto(photoId){
+  if (!photoId) return;
+  State.photos.delete(photoId);
+  revokeURL(photoId);
+  try { await dbDelete("photos", photoId); } catch(e){}
+}
+function blobToDataURL(blob){
+  return new Promise(function(res, rej){
+    const fr = new FileReader();
+    fr.onload = function(){ res(fr.result); };
+    fr.onerror = function(){ rej(fr.error); };
+    fr.readAsDataURL(blob);
+  });
+}
+function dataURLtoBlob(dataUrl){
+  const parts = String(dataUrl).split(",");
+  const mime = (parts[0].match(/:(.*?);/) || [,"image/jpeg"])[1];
+  const bin = atob(parts[1] || "");
+  const len = bin.length, arr = new Uint8Array(len);
+  for (let i=0;i<len;i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type:mime });
+}
+
+/* ------------------------- 12. لوحة التحكم ------------------------- */
+function statusCounts(){
+  const c = { structural:0, urgent:0, moderate:0, good:0, unknown:0 };
+  State.records.forEach(function(r){ const s = statusOf(r); c[s] = (c[s]||0)+1; });
+  return c;
+}
+function totalCost(){
+  let sum = null;
+  State.records.forEach(function(r){ const g = boqTotals(r).grand; if (g != null) sum = (sum||0) + g; });
+  return sum;
+}
+function renderDash(){
+  const c = statusCounts(), total = State.records.length, cost = totalCost();
+  const emptyCard = $("dash-empty");
+  if (emptyCard) emptyCard.style.display = total ? "none" : "block";
+  $("kpis").innerHTML = [
+    '<div class="kpi"><div class="k-lbl">إجمالي المباني</div><div class="k-val">' + fmtNum(total) + '</div></div>',
+    '<div class="kpi red"><div class="k-lbl">معاينة إنشائية</div><div class="k-val">' + fmtNum(c.structural) + '</div></div>',
+    '<div class="kpi org"><div class="k-lbl">عاجلة (مقايسة)</div><div class="k-val">' + fmtNum(c.urgent) + '</div></div>',
+    '<div class="kpi amb"><div class="k-lbl">متوسطة</div><div class="k-val">' + fmtNum(c.moderate) + '</div></div>',
+    '<div class="kpi grn"><div class="k-lbl">جيدة</div><div class="k-val">' + fmtNum(c.good) + '</div></div>',
+    '<div class="kpi gry"><div class="k-lbl">غير محدد</div><div class="k-val">' + fmtNum(c.unknown) + '</div></div>',
+    '<div class="kpi" style="grid-column:1/-1"><div class="k-lbl">إجمالي المقايسات التقديرية</div><div class="k-val" style="font-size:16px">' + money(cost) + '</div></div>'
+  ].join("");
+  const defs = State.records.reduce(function(a,r){ return a + ((r.defects||[]).length); },0);
+  const phs = State.records.reduce(function(a,r){ return a + ((r.photos||[]).length); },0);
+  $("kpi-note").textContent = total
+    ? ("العيوب المسجلة: " + fmtNum(defs) + " — الصور: " + fmtNum(phs) + " — آخر تحديث للسجل: " + (State.records[0] ? fmtDateTime(State.records[0].updatedAt) : "—"))
+    : "الأرقام دي هتفضل صفر لحد ما تسجل أول مبنى. سجّل مبنى واحد وهتظهر هنا.";
+
+  renderBars("chart-status", total ? [
+    { label:"معاينة إنشائية", value:c.structural, color:"#dc2626" },
+    { label:"عاجلة", value:c.urgent, color:"#ea580c" },
+    { label:"متوسطة", value:c.moderate, color:"#ca8a04" },
+    { label:"جيدة", value:c.good, color:"#059669" },
+    { label:"غير محدد", value:c.unknown, color:"#64748b" }
+  ] : [], "لسه مفيش مباني مسجلة — سجّل أول مبنى عشان يظهر التصنيف.");
+  const tcount = {};
+  State.records.forEach(function(r){
+    (r.defects||[]).forEach(function(d){
+      const t = defectType(d.typeKey);
+      const lbl = (d.typeKey==="other" && d.typeLabel) ? d.typeLabel : t.label;
+      tcount[lbl] = (tcount[lbl]||0)+1;
+    });
+  });
+  const topDefs = Object.keys(tcount).map(function(k){ return { label:k, value:tcount[k], color:"#0f766e" }; })
+    .sort(function(a,b){ return b.value-a.value; }).slice(0,8);
+  renderBars("chart-defects", topDefs, "لسه مفيش عيوب مسجلة — العيوب بتتسجل جوه كل مبنى.");
+
+  const gcount = {};
+  State.records.forEach(function(r){ const g = (r.gov||"غير محدد").trim() || "غير محدد"; gcount[g] = (gcount[g]||0)+1; });
+  renderBars("chart-gov", Object.keys(gcount).map(function(k){ return { label:k, value:gcount[k], color:"#1d4ed8" }; })
+    .sort(function(a,b){ return b.value-a.value; }).slice(0,12), "لسه مفيش محافظات مسجلة — اكتب المحافظة في بيانات المبنى.");
+
+  const scount = {};
+  State.records.forEach(function(r){ const s = (r.sector||"غير محدد").trim() || "غير محدد"; scount[s] = (scount[s]||0)+1; });
+  renderBars("chart-sector", Object.keys(scount).map(function(k){ return { label:k, value:scount[k], color:"#7c3aed" }; })
+    .sort(function(a,b){ return b.value-a.value; }).slice(0,10), "لسه مفيش قطاعات مسجلة — اكتب القطاع في بيانات المبنى.");
+
+  const recent = State.records.slice(0,4);
+  $("dash-recent").innerHTML = recent.length ? recent.map(recCardHtml).join("") : '<div class="empty">لسه مفيش مباني مسجلة. اضغط «سجّل أول مبنى» فوق.</div>';
+  bindRecCards($("dash-recent"));
+}
+function renderBars(elId, items, emptyMsg){
+  const el = $(elId);
+  if (!items || !items.length){
+    el.innerHTML = '<div class="empty">' + esc(emptyMsg||"لا توجد بيانات") + '</div>'; return;
+  }
+  const max = Math.max.apply(null, items.map(function(i){ return i.value; }).concat([1]));
+  el.innerHTML = '<div class="bars">' + items.map(function(it){
+    const pct = Math.max(it.value > 0 ? 4 : 0, Math.round(it.value / max * 100));
+    return '<div class="bar-row"><div class="bar-lbl" title="' + esc(it.label) + '">' + esc(it.label) + '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + it.color + '"></div></div>' +
+      '<div class="bar-val">' + fmtNum(it.value) + '</div></div>';
+  }).join("") + '</div>';
+}
+
+/* ------------------------- 13. سجل المباني ------------------------- */
+function recCardHtml(rec){
+  const st = statusOf(rec);
+  const meta = STATUS_META[st];
+  const t = boqTotals(rec);
+  const nd = (rec.defects||[]).length;
+  return '<div class="rec" data-id="' + esc(rec.id) + '">' +
+    '<div class="r-top"><div style="min-width:0">' +
+      '<div class="r-name">' + esc(rec.name||"بدون اسم") + '</div>' +
+      '<div class="r-meta">' + esc([rec.entity, rec.gov, rec.sector].filter(Boolean).join(" — ") || "بدون بيانات إدارية") + '</div>' +
+      '<div class="r-meta">' + (rec.reportNo ? "رقم التقرير: " + esc(rec.reportNo) + " — " : "") + "معاينة: " + fmtDate(rec.inspectionDate) + (rec.inspector ? " — " + esc(rec.inspector) : "") + '</div>' +
+    '</div><span class="badge ' + st + '">' + esc(meta.short) + '</span></div>' +
+    '<div class="r-money">' + money(t.grand) + ' — ' + fmtNum(nd) + ' عيب</div>' +
+    '<div class="r-acts">' +
+      '<button class="btn sm" data-act="view">عرض وتقرير</button>' +
+      '<button class="btn sm" data-act="edit">تعديل</button>' +
+      '<button class="btn sm danger" data-act="del">حذف</button>' +
+    '</div></div>';
+}
+function bindRecCards(container){
+  Array.from(container.querySelectorAll(".rec")).forEach(function(card){
+    const id = card.getAttribute("data-id");
+    Array.from(card.querySelectorAll("[data-act]")).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        const act = btn.getAttribute("data-act");
+        if (act==="view"){ State.reportId = id; showView("report"); }
+        else if (act==="edit"){ startEdit(id); }
+        else if (act==="del"){ askDelete(id); }
+      });
+    });
+  });
+}
+function filteredRecords(){
+  const f = State.filters, q = normAr(f.q);
+  return State.records.filter(function(r){
+    if (f.status && statusOf(r)!==f.status) return false;
+    if (f.gov && (r.gov||"")!==f.gov) return false;
+    if (f.sector && (r.sector||"")!==f.sector) return false;
+    if (q){
+      const hay = normAr([r.name,r.entity,r.reportNo,r.inspector,r.gov,r.sector,r.central,r.general,r.code].join(" "));
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function renderBuildings(){
+  const list = filteredRecords();
+  $("bld-count").textContent = fmtNum(State.records.length);
+  $("bld-list").innerHTML = list.length ? list.map(recCardHtml).join("") :
+    '<div class="empty">' + (State.records.length ? "مفيش نتائج مطابقة للفلتر." : "لسه مفيش مباني مسجلة. اضغط «+ مبنى جديد».") + '</div>';
+  bindRecCards($("bld-list"));
+  fillSelects();
+}
+function fillSelects(){
+  const govs = Array.from(new Set(State.records.map(function(r){return r.gov;}).filter(Boolean))).sort();
+  const sectors = Array.from(new Set(State.records.map(function(r){return r.sector;}).filter(Boolean))).sort();
+  const gSel = $("flt-gov"), sSel = $("flt-sector");
+  if (gSel && gSel.options.length-1 !== govs.length){
+    gSel.innerHTML = '<option value="">كل المحافظات</option>' + govs.map(function(g){ return '<option>' + esc(g) + '</option>'; }).join("");
+  }
+  if (sSel && sSel.options.length-1 !== sectors.length){
+    sSel.innerHTML = '<option value="">كل القطاعات</option>' + sectors.map(function(g){ return '<option>' + esc(g) + '</option>'; }).join("");
+  }
+  const stSel = $("flt-status");
+  if (stSel && stSel.options.length < 2){
+    stSel.innerHTML = '<option value="">كل الحالات</option>' + Object.keys(STATUS_META).map(function(k){
+      return '<option value="' + k + '">' + esc(STATUS_META[k].short) + '</option>';
+    }).join("");
+  }
+  const dlG = $("dl-gov"), dlS = $("dl-sector");
+  if (dlG) dlG.innerHTML = govs.map(function(g){ return '<option value="' + esc(g) + '">'; }).join("");
+  if (dlS) dlS.innerHTML = sectors.map(function(g){ return '<option value="' + esc(g) + '">'; }).join("");
+  const repSel = $("rep-select");
+  if (repSel){
+    const cur = State.reportId || repSel.value || "";
+    repSel.innerHTML = State.records.length ? State.records.map(function(r){
+      return '<option value="' + esc(r.id) + '"' + (r.id===cur?" selected":"") + '>' + esc((r.name||"بدون اسم") + (r.reportNo?" — "+r.reportNo:"")) + '</option>';
+    }).join("") : '<option value="">لا يوجد سجل</option>';
+    if (!State.reportId && State.records[0]) State.reportId = State.records[0].id;
+    if (State.reportId && State.records.some(function(r){return r.id===State.reportId;})) repSel.value = State.reportId;
+  }
+}
+
+/* ------------------------- 14. التنقل ------------------------- */
+function showView(name){
+  State.view = name;
+  ["dash","buildings","map","report","data","trash","log"].forEach(function(v){
+    const el = $("view-" + v);
+    if (el) el.classList.toggle("hidden", v!==name);
+  });
+  Array.from(document.querySelectorAll(".tab")).forEach(function(t){
+    t.classList.toggle("on", t.getAttribute("data-view")===name);
+  });
+  const activeTab = document.querySelector(".tab.on");
+  if (activeTab && activeTab.scrollIntoView) { try { activeTab.scrollIntoView({ block:"nearest", inline:"center" }); } catch(e){} }
+  if (name==="dash") renderDash();
+  if (name==="buildings"){ renderBuildings(); }
+  if (name==="map") renderMap();
+  if (name==="report"){ renderReport(); setTimeout(function(){ const r=currentReport(); if (r) buildAndShowReport(r); }, 40); }
+  if (name==="trash") renderTrash();
+  if (name==="log") renderLog();
+  if (name==="data") renderStorage();
+  window.scrollTo({ top:0, behavior:"instant" in document.documentElement.style ? "instant" : "auto" });
+}
+
+/* ------------------------- 15. استمارة المبنى ------------------------- */
+function blankRecord(){
+  return {
+    id: uid("bld"), code:"", name:"", entity:"", sector:"", central:"", general:"", gov:"",
+    authority:"", coords:"", floors:"", area:"", height:"", units:"", desc:"",
+    inspector:"", inspectionDate: todayISO(), reportNo:"",
+    defects:[], boq:[], photos:[], status:"good", statusReasons:[],
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+  };
+}
+async function nextReportNo(){
+  const year = new Date().getFullYear();
+  const n = await metaGet("reportCounter", 0);
+  let seq = n + 1, candidate = "RPT-" + year + "-" + String(seq).padStart(4,"0");
+  const used = State.records.map(function(r){ return r.reportNo; });
+  while (used.indexOf(candidate) >= 0){ seq++; candidate = "RPT-" + year + "-" + String(seq).padStart(4,"0"); }
+  return { candidate:candidate, seq:seq };
+}
+function startNew(){
+  State.editId = null;
+  State.draftDefects = [];
+  State.draftBoq = [];
+  const rec = blankRecord();
+  fillForm(rec);
+  nextReportNo().then(function(r){ if ($("f-report-no") && !$("f-report-no").value) $("f-report-no").value = r.candidate; });
+  $("bld-list-card").classList.add("hidden");
+  $("bld-form").classList.remove("hidden");
+  renderDefectEditor();
+  renderLiveStatus();
+  window.scrollTo(0,0);
+}
+function startEdit(id){
+  const rec = State.records.find(function(r){ return r.id===id; });
+  if (!rec) return;
+  State.editId = id;
+  State.draftDefects = (rec.defects||[]).map(function(d){ return Object.assign({}, d); });
+  State.draftBoq = (rec.boq||[]).map(function(b){ return Object.assign({}, b); });
+  fillForm(rec);
+  $("bld-list-card").classList.add("hidden");
+  $("bld-form").classList.remove("hidden");
+  renderDefectEditor();
+  renderLiveStatus();
+  window.scrollTo(0,0);
+}
+function fillForm(rec){
+  const map = { "f-name":"name","f-code":"code","f-entity":"entity","f-sector":"sector","f-central":"central",
+    "f-general":"general","f-gov":"gov","f-authority":"authority","f-coords":"coords","f-floors":"floors",
+    "f-area":"area","f-height":"height","f-units":"units","f-desc":"desc","f-inspector":"inspector",
+    "f-inspection-date":"inspectionDate","f-report-no":"reportNo" };
+  Object.keys(map).forEach(function(elId){
+    const el = $(elId); if (!el) return;
+    let v = rec[map[elId]];
+    if (v==null) v = "";
+    el.value = v;
+  });
+}
+function readForm(){
+  const rec = State.editId ? Object.assign({}, State.records.find(function(r){return r.id===State.editId;})) : blankRecord();
+  const map = { name:"f-name", code:"f-code", entity:"f-entity", sector:"f-sector", central:"f-central",
+    general:"f-general", gov:"f-gov", authority:"f-authority", coords:"f-coords",
+    desc:"f-desc", inspector:"f-inspector", inspectionDate:"f-inspection-date", reportNo:"f-report-no", units:"f-units" };
+  Object.keys(map).forEach(function(k){ rec[k] = ($(map[k]) ? $(map[k]).value.trim() : ""); });
+  rec.floors = parseNumberLoose($("f-floors").value);
+  rec.area = parseNumberLoose($("f-area").value);
+  rec.height = parseNumberLoose($("f-height").value);
+  return rec;
+}
+function collectDefects(){
+  const rows = Array.from(document.querySelectorAll("#defects-editor .def"));
+  if (!rows.length) return State.draftDefects;
+  State.draftDefects = rows.map(function(row){
+    const id = row.getAttribute("data-did");
+    const cur = State.draftDefects.find(function(d){ return d.id===id; }) || { id:id };
+    const g = function(sel){ const el = row.querySelector(sel); return el ? el.value : ""; };
+    const typeKey = g(".d-type") || "other";
+    const t = defectType(typeKey);
+    return {
+      id: id, typeKey: typeKey,
+      typeLabel: typeKey==="other" ? (g(".d-type-text") || "عيب آخر") : t.label,
+      location: g(".d-loc"), severity: g(".d-sev") || t.sev,
+      qty: parseNumberLoose(g(".d-qty")), unit: g(".d-unit") || t.unit,
+      note: g(".d-note"), photoId: cur.photoId || ""
+    };
+  });
+  return State.draftDefects;
+}
+function renderDefectEditor(){
+  const box = $("defects-editor");
+  $("def-count").textContent = fmtNum(State.draftDefects.length);
+  if (!State.draftDefects.length){
+    box.innerHTML = '<div class="empty">لسه مفيش عيوب. اضغط «+ إضافة عيب» وسجّل كل عيب على حدة بنوعه ومكانه.</div>';
+    return;
+  }
+  box.innerHTML = State.draftDefects.map(function(d, i){
+    const t = defectType(d.typeKey);
+    const url = d.photoId ? photoURL(d.photoId) : "";
+    return '<div class="def" data-did="' + esc(d.id) + '">' +
+      '<div class="d-head"><div class="d-title">عيب ' + (i+1) + '</div>' +
+        '<button class="btn sm danger" data-rm="' + esc(d.id) + '">حذف العيب</button></div>' +
+      '<div class="grid" style="margin-top:8px">' +
+        '<div class="field"><label>نوع العيب</label><select class="d-type">' +
+          DEFECT_TYPES.map(function(x){ return '<option value="' + x.key + '"' + (x.key===d.typeKey?" selected":"") + '>' + esc(x.label) + '</option>'; }).join("") +
+        '</select></div>' +
+        (d.typeKey==="other" ? '<div class="field"><label>نوع العيب (نص)</label><input class="d-type-text" value="' + esc(d.typeLabel||"") + '" placeholder="اكتب نوع العيب"></div>' : '') +
+        '<div class="row-2">' +
+          '<div class="field"><label>الموقع (الدور أو الفراغ)</label><input class="d-loc" value="' + esc(d.location||"") + '" placeholder="مثال: الدور الثاني — دورة مياه"></div>' +
+          '<div class="field"><label>الشدة</label><select class="d-sev">' +
+            ["structural","urgent","moderate"].map(function(s){ return '<option value="' + s + '"' + (s===d.severity?" selected":"") + '>' + SEV_LABEL[s] + '</option>'; }).join("") +
+          '</select></div>' +
+        '</div>' +
+        '<div class="row-2">' +
+          '<div class="field"><label>الكمية</label><input class="d-qty" type="number" min="0" step="0.01" value="' + esc(d.qty||"") + '"></div>' +
+          '<div class="field"><label>الوحدة</label><input class="d-unit" value="' + esc(d.unit||t.unit) + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>ملاحظة</label><input class="d-note" value="' + esc(d.note||"") + '" placeholder="وصف مختصر للعيوب الظاهرة"></div>' +
+      '</div>' +
+      '<div class="d-photo">' +
+        (url ? '<div class="thumb-wrap"><img class="thumb" src="' + url + '" alt="صورة العيب"><button class="thumb-x" data-rmphoto="' + esc(d.id) + '">×</button></div>' : '') +
+        '<button class="btn sm" data-cam="' + esc(d.id) + '">كاميرا</button>' +
+        '<button class="btn sm" data-gal="' + esc(d.id) + '">من المعرض</button>' +
+        (d.photoId ? '' : '<span class="muted">مفيش صورة للعيب ده</span>') +
+      '</div></div>';
+  }).join("");
+  Array.from(box.querySelectorAll(".def")).forEach(function(row){
+    Array.from(row.querySelectorAll("select,input")).forEach(function(inp){
+      inp.addEventListener("change", function(){
+        collectDefects();
+        if (inp.classList.contains("d-type")){
+          const rowId = row.getAttribute("data-did");
+          const d = State.draftDefects.find(function(x){ return x.id===rowId; });
+          if (d){
+            const t = defectType(d.typeKey);
+            d.severity = t.sev;
+            d.unit = t.unit;
+            if (d.typeKey !== "other") d.typeLabel = t.label;
+          }
+          renderDefectEditor();
+        }
+        renderLiveStatus();
+      });
+      inp.addEventListener("input", function(){ collectDefects(); });
+    });
+  });
+  Array.from(box.querySelectorAll("[data-rm]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      const id = b.getAttribute("data-rm");
+      const d = State.draftDefects.find(function(x){ return x.id===id; });
+      if (d && d.photoId) deletePhoto(d.photoId);
+      State.draftDefects = State.draftDefects.filter(function(x){ return x.id!==id; });
+      renderDefectEditor(); renderLiveStatus();
+    });
+  });
+  Array.from(box.querySelectorAll("[data-rmphoto]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      const id = b.getAttribute("data-rmphoto");
+      const d = State.draftDefects.find(function(x){ return x.id===id; });
+      if (d && d.photoId){ deletePhoto(d.photoId); d.photoId = ""; }
+      renderDefectEditor();
+    });
+  });
+  Array.from(box.querySelectorAll("[data-cam]")).forEach(function(b){
+    b.addEventListener("click", function(){ pickPhoto(b.getAttribute("data-cam"), true); });
+  });
+  Array.from(box.querySelectorAll("[data-gal]")).forEach(function(b){
+    b.addEventListener("click", function(){ pickPhoto(b.getAttribute("data-gal"), false); });
+  });
+}
+
+/* التقاط صورة لعيب: كاميرا أو معرض */
+let _pickTarget = null;
+function ensureFileInputs(){
+  if ($("file-cam")) return;
+  const cam = document.createElement("input");
+  cam.type = "file"; cam.accept = "image/*"; cam.capture = "environment"; cam.id = "file-cam"; cam.className = "hidden";
+  const gal = document.createElement("input");
+  gal.type = "file"; gal.accept = "image/*"; gal.multiple = true; gal.id = "file-gal"; gal.className = "hidden";
+  document.body.appendChild(cam); document.body.appendChild(gal);
+  cam.addEventListener("change", handlePickedPhoto);
+  gal.addEventListener("change", handlePickedPhoto);
+}
+async function pickPhoto(defectId, useCamera){
+  ensureFileInputs();
+  _pickTarget = defectId;
+  const inp = $(useCamera ? "file-cam" : "file-gal");
+  inp.value = "";
+  inp.click();
+}
+async function handlePickedPhoto(ev){
+  const files = Array.from(ev.target.files || []);
+  if (!files.length) return;
+  const did = _pickTarget;
+  try {
+    toast("جاري ضغط الصورة…");
+    for (let i=0;i<files.length;i++){
+      const pid = await addPhoto(files[i], State.editId||"", "defect", did);
+      const d = State.draftDefects.find(function(x){ return x.id===did; });
+      if (d && !d.photoId) d.photoId = pid;
+      else if (!did) { /* صورة عامة */ State.generalPhotos = (State.generalPhotos||[]).concat([pid]); }
+    }
+    renderDefectEditor();
+    toast("تمت إضافة الصورة", "ok");
+  } catch(e){ toast("تعذر إضافة الصورة: " + e.message, "err"); }
+}
+
+/* الحالة الحيّة */
+function renderLiveStatus(){
+  const cls = classify(State.draftDefects);
+  const m = STATUS_META[cls.status];
+  $("live-status").innerHTML = '<div class="status-card ' + cls.status + '">' +
+    '<span class="badge ' + cls.status + '">' + esc(m.short) + '</span>' +
+    '<h3 style="margin-top:6px">' + esc(m.label) + '</h3>' +
+    '<div class="muted">' + esc(m.desc) + '</div>' +
+    '<div class="why"><b>الأسباب:</b><ul>' + cls.reasons.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + '</ul></div>' +
+    '<div class="muted" style="margin-top:6px">إنشائي: ' + fmtNum(cls.counts.structural) + ' — عاجل: ' + fmtNum(cls.counts.urgent) + ' — متوسط: ' + fmtNum(cls.counts.moderate) + '</div>' +
+    '</div>';
+}
+
+/* حفظ المبنى */
+async function saveBuilding(){
+  collectDefects();
+  const rec = readForm();
+  if (!rec.name){ toast("اسم المبنى مطلوب", "err"); $("f-name").focus(); return; }
+  if (!rec.inspector){ toast("اسم المعاين مطلوب", "err"); $("f-inspector").focus(); return; }
+  if (!rec.inspectionDate){ toast("تاريخ المعاينة مطلوب", "err"); $("f-inspection-date").focus(); return; }
+  if (!rec.reportNo){
+    const gen = await nextReportNo();
+    rec.reportNo = gen.candidate;
+  }
+  const dup = State.records.find(function(r){ return r.reportNo && rec.reportNo && r.reportNo===rec.reportNo && r.id!==rec.id; });
+  if (dup){ toast("رقم التقرير مستخدم في: " + dup.name, "err"); return; }
+  const cls = classify(State.draftDefects);
+  rec.defects = State.draftDefects.map(function(d){ return Object.assign({}, d); });
+  rec.status = cls.status;
+  rec.statusReasons = cls.reasons;
+  rec.boq = State.draftBoq.map(function(b){ return Object.assign({}, b); });
+  rec.photos = (rec.photos||[]).filter(function(p){ return State.photos.has(p.photoId); });
+  if (!rec.id) rec.id = uid("bld");
+  /* ربط صور العيوب بالسجل */
+  const isNew = !State.records.some(function(r){ return r.id===rec.id; });
+  if (isNew) rec.createdAt = new Date().toISOString();
+  await saveRecord(rec, isNew ? "create" : "update");
+  /* حدّث recordId في جدول الصور */
+  const jobs = rec.defects.filter(function(d){ return d.photoId; }).map(function(d){
+    const blob = State.photos.get(d.photoId);
+    if (!blob) return Promise.resolve();
+    return dbPut("photos", { photoId:d.photoId, recordId:rec.id, category:"defect", defectId:d.id, blob:blob, ts:new Date().toISOString() });
+  });
+  await Promise.all(jobs);
+  if (!isNew) await logChange("update", rec.id, rec.name, "تعديل: " + fmtNum(rec.defects.length) + " عيب، مقايسة " + money(boqTotals(rec).grand));
+  else await logChange("create", rec.id, rec.name, "إنشاء سجل جديد — " + STATUS_META[rec.status].short);
+  if (rec.reportNo){
+    const m = rec.reportNo.match(/^RPT-\d{4}-(\d+)$/);
+    if (m){ const n = parseInt(m[1],10); const cur = await metaGet("reportCounter",0); if (n > cur) await metaSet("reportCounter", n); }
+  }
+  State.editId = rec.id;
+  State.draftDefects = [];
+  State.draftBoq = [];
+  $("bld-form").classList.add("hidden");
+  $("bld-list-card").classList.remove("hidden");
+  renderBuildings();
+  toast(isNew ? "تم حفظ المبنى" : "تم حفظ التعديلات", "ok");
+}
+
+/* ------------------------- 16. شاشة التقرير والمقايسة ------------------------- */
+function currentReport(){
+  return State.records.find(function(r){ return r.id===State.reportId; }) || null;
+}
+function renderReport(){
+  fillSelects();
+  const rec = currentReport();
+  if (!rec){
+    $("rep-body").classList.add("hidden");
+    $("rep-empty").classList.remove("hidden");
+    $("rep-empty").textContent = State.records.length ? "اختر مبنى من القائمة." : "سجّل مبنى الأول عشان يظهر هنا.";
+    return;
+  }
+  $("rep-empty").classList.add("hidden");
+  $("rep-body").classList.remove("hidden");
+  const st = statusOf(rec), m = STATUS_META[st];
+  const reasons = (rec.statusReasons && rec.statusReasons.length) ? rec.statusReasons : classify(rec.defects).reasons;
+  $("rep-status").innerHTML = '<div class="status-card ' + st + '">' +
+    '<span class="badge ' + st + '">' + esc(m.short) + '</span>' +
+    '<h3 style="margin-top:6px">' + esc(m.label) + '</h3>' +
+    '<div class="muted">' + esc(rec.name || "") + ' — ' + esc(rec.gov || "بدون محافظة") + ' — معاينة ' + fmtDate(rec.inspectionDate) + '</div>' +
+    '<div class="why"><b>ليه التصنيف ده:</b><ul>' + reasons.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + '</ul></div></div>';
+
+  const defs = rec.defects || [];
+  $("rep-def-count").textContent = fmtNum(defs.length);
+  $("rep-defects").innerHTML = defs.length ? defs.map(function(d, i){
+    const t = defectType(d.typeKey);
+    const lbl = (d.typeKey==="other" && d.typeLabel) ? d.typeLabel : t.label;
+    const url = d.photoId ? photoURL(d.photoId) : "";
+    return '<div class="def"><div class="d-head"><div><div class="d-title">' + (i+1) + '. ' + esc(lbl) + '</div>' +
+      '<div class="d-meta">' + esc(d.location||"بدون موقع") + ' — <span class="sev-' + (d.severity||t.sev) + '">' + esc(SEV_LABEL[d.severity||t.sev]) + '</span>' +
+      (d.qty ? ' — ' + fmtNum(d.qty, (d.qty%1?2:0)) + ' ' + esc(d.unit||"") : "") + '</div>' +
+      (d.note ? '<div class="d-meta">' + esc(d.note) + '</div>' : '') + '</div>' +
+      (url ? '<img class="thumb" src="' + url + '" alt="صورة العيب">' : '') + '</div></div>';
+  }).join("") : '<div class="empty">مفيش عيوب مسجلة على المبنى ده.</div>';
+
+  renderBoqEditor(rec);
+}
+function renderBoqEditor(rec){
+  const t = boqTotals(rec);
+  const rows = t.rows;
+  let html = "";
+  if (!rows.length){
+    html = (t.imported ? '<div class="alert info">الإجمالي التقديري المسجل ' + fmtMoney(t.grand) + ' — جاي من ملف مستورد بدون بنود. ضيف البنود هنا لو عايز تفصيلها.</div>' : '') +
+      '<div class="empty">المقايسة فاضية. اضغط «اقترح بنود من العيوب» أو أضف بنود من الكتالوج.</div>';
+  } else {
+    /* ---- نسخة الموبايل: كروت بدل جدول عشان الكمية والسعر يبقوا ظاهرين ---- */
+    let cards = "";
+    let lastCat2 = null, n2 = 0;
+    rows.forEach(function(r, i){
+      if (r.cat !== lastCat2){ lastCat2 = r.cat; cards += '<div class="bc-sec">' + esc(r.cat || "بدون قسم") + '</div>'; }
+      n2++;
+      cards += '<div class="boq-card" data-i="' + i + '">' +
+        '<div class="bc-top"><span class="bc-n">' + n2 + '</span><span class="bc-code">' + esc(r.code) + '</span>' +
+        '<span class="bc-total" id="bqm-t-' + i + '">' + (r.total == null ? "—" : fmtNum(r.total) + ' ج.م') + '</span></div>' +
+        '<div class="bc-name">' + esc(r.name) + '</div>' +
+        '<div class="bc-inputs">' +
+          '<div class="field"><label>الكمية</label><input class="bq-qty" data-i="' + i + '" type="number" min="0" step="0.01" value="' + esc(r.qty||"") + '"></div>' +
+          '<div class="field"><label>سعر الوحدة (ج.م)</label><input class="bq-rate" data-i="' + i + '" type="number" min="0" step="1" value="' + esc(r.rate||"") + '"></div>' +
+          '<div class="bc-unit">' + esc(r.unit) + '</div>' +
+        '</div>' +
+        '<button class="btn sm danger bc-del" data-delboq="' + i + '" style="width:100%">حذف البند</button>' +
+      '</div>';
+    });
+    html = '<div class="only-mobile">' + cards + '</div>' +
+      '<div class="only-desktop"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+      '<th style="width:34px">م</th><th style="width:64px">الكود</th><th>البند</th><th style="width:52px">الوحدة</th>' +
+      '<th style="width:74px">الكمية</th><th style="width:86px">سعر الوحدة (ج.م)</th><th style="width:92px">الإجمالي (ج.م)</th><th style="width:34px"></th>' +
+      '</tr></thead><tbody>';
+    let curCat = null, n = 0;
+    rows.forEach(function(r, i){
+      if (r.cat !== curCat){
+        curCat = r.cat;
+        html += '<tr class="sub"><td colspan="8">' + esc(r.cat || "بدون قسم") + '</td></tr>';
+      }
+      n++;
+      html += '<tr data-i="' + i + '">' +
+        '<td class="num">' + n + '</td>' +
+        '<td class="num" style="font-size:11px">' + esc(r.code) + '</td>' +
+        '<td style="min-width:180px">' + esc(r.name) + '</td>' +
+        '<td>' + esc(r.unit) + '</td>' +
+        '<td><input class="bq-qty" data-i="' + i + '" type="number" min="0" step="0.01" value="' + esc(r.qty||"") + '" style="padding:5px 6px;font-size:13px"></td>' +
+        '<td><input class="bq-rate" data-i="' + i + '" type="number" min="0" step="1" value="' + esc(r.rate||"") + '" style="padding:5px 6px;font-size:13px"></td>' +
+        '<td class="num" id="bq-t-' + i + '">' + (r.total == null ? "—" : fmtNum(r.total)) + '</td>' +
+        '<td><button class="btn sm danger" data-delboq="' + i + '" style="padding:2px 7px;min-height:28px">×</button></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  html += '<div id="boq-summary" style="margin-top:10px">' + boqSummaryHtml(t) + '</div>';
+  $("rep-boq").innerHTML = html;
+
+  Array.from($("rep-boq").querySelectorAll(".bq-qty")).forEach(function(inp){
+    inp.addEventListener("input", function(){ editBoqRow(parseInt(inp.getAttribute("data-i"),10), "qty", inp.value); });
+  });
+  Array.from($("rep-boq").querySelectorAll(".bq-rate")).forEach(function(inp){
+    inp.addEventListener("input", function(){ editBoqRow(parseInt(inp.getAttribute("data-i"),10), "rate", inp.value); });
+  });
+  Array.from($("rep-boq").querySelectorAll("[data-delboq]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      const i = parseInt(b.getAttribute("data-delboq"),10);
+      rec.boq.splice(i,1);
+      saveRecord(rec).then(function(){ renderBoqEditor(rec); });
+    });
+  });
+}
+function boqSummaryHtml(t){
+  return '<table class="tbl" style="font-size:12.5px"><tbody>' +
+    t.sections.map(function(s){
+      return '<tr><td>إجمالي قسم: ' + esc(s.cat||"بدون قسم") + '</td><td class="num" style="width:120px">' + money(s.total) + '</td></tr>';
+    }).join("") +
+    '<tr class="sub"><td>إجمالي الأعمال</td><td class="num">' + money(t.sub) + '</td></tr>' +
+    '<tr class="grand"><td>الإجمالي التقديري</td><td class="num">' + money(t.grand) + '</td></tr>' +
+    '</tbody></table>' +
+    (t.sub == null ? '<div class="muted" style="margin-top:6px">الكميات لسه فاضية — الإجمالي بيظهر أول ما تكتب كمية.</div>' : '');
+}
+let _boqSaveTimer = null;
+function editBoqRow(i, field, val){
+  const rec = currentReport();
+  if (!rec || !rec.boq[i]) return;
+  const blank = String(val == null ? "" : val).trim() === "";
+  rec.boq[i][field] = blank ? "" : parseNumberLoose(val);
+  const qv = rec.boq[i].qty, rv = Number(rec.boq[i].rate)||0;
+  const hasQ = (qv !== "" && qv != null);
+  const total = hasQ ? (Number(qv)||0) * rv : null;
+  const cell = $("bq-t-" + i);
+  if (cell) cell.textContent = (total == null ? "—" : fmtNum(total));
+  const cell2 = $("bqm-t-" + i);
+  if (cell2) cell2.textContent = (total == null ? "—" : fmtNum(total) + " ج.م");
+  const t = boqTotals(rec);
+  const sum = $("boq-summary");
+  if (sum) sum.innerHTML = boqSummaryHtml(t);
+  clearTimeout(_boqSaveTimer);
+  _boqSaveTimer = setTimeout(function(){ saveRecord(rec); }, 700);
+}
+
+/* إضافة بنود من الكتالوج */
+function openCatalogPicker(){
+  const rec = currentReport(); if (!rec) return;
+  const cats = boqCats();
+  let html = '<h3>إضافة بند من كتالوج المقايسة</h3>' +
+    '<p class="muted" style="margin-bottom:8px">' + esc(BOQ_SOURCE) + ' — ' + BOQ_CATALOG.length + ' بند.</p>' +
+    '<input id="cat-q" placeholder="ابحث بالكود أو اسم البند">' +
+    '<div style="max-height:52vh;overflow:auto;margin-top:10px" id="cat-list"></div>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn" id="cat-close">إغلاق</button></div>';
+  openModal(html);
+  function paint(){
+    const q = normAr($("cat-q").value);
+    let out = "";
+    cats.forEach(function(c){
+      const items = BOQ_CATALOG.filter(function(b){
+        if (b.cat!==c) return false;
+        if (!q) return true;
+        return normAr(b.name + " " + b.code).indexOf(q) >= 0;
+      });
+      if (!items.length) return;
+      out += '<div style="font-size:12px;font-weight:800;color:#475569;background:#f1f5f9;padding:4px 8px;border-radius:6px;margin:8px 0 4px">' + esc(c) + '</div>';
+      items.forEach(function(b){
+        out += '<button class="btn sm" data-add="' + esc(b.code) + '" style="width:100%;justify-content:space-between;margin-bottom:4px;text-align:right">' +
+          '<span style="font-size:11px;color:#64748b">' + esc(b.code) + '</span>' +
+          '<span style="flex:1;padding:0 6px">' + esc(b.name) + '</span>' +
+          '<span style="font-size:11px;color:#0f766e">' + esc(b.unit) + ' — ' + fmtNum(b.rate) + '</span></button>';
+      });
+    });
+    $("cat-list").innerHTML = out || '<div class="empty">مفيش نتائج</div>';
+    Array.from($("cat-list").querySelectorAll("[data-add]")).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        const code = btn.getAttribute("data-add");
+        const it = boqItem(code);
+        if (it){
+          rec.boq.push({ code:it.code, cat:it.cat, name:it.name, unit:it.unit, qty:"", rate:it.rate });
+          saveRecord(rec).then(function(){ renderBoqEditor(rec); });
+          toast("اتضاف: " + it.code, "ok");
+        }
+      });
+    });
+  }
+  $("cat-q").addEventListener("input", paint);
+  $("cat-close").addEventListener("click", function(){ closeModal(); });
+  paint();
+}
+function addCustomBoq(){
+  const rec = currentReport(); if (!rec) return;
+  const html = '<h3>بند حر في المقايسة</h3>' +
+    '<div class="grid" style="margin-top:8px">' +
+      '<div class="field"><label>القسم</label><input id="cb-cat" value="أعمال أخرى" list="dl-cats"></div>' +
+      '<div class="field"><label>وصف البند</label><input id="cb-name" placeholder="مثال: ترميم حوائط خارجية"></div>' +
+      '<div class="row-2"><div class="field"><label>الوحدة</label><input id="cb-unit" value="م2"></div>' +
+      '<div class="field"><label>الكمية</label><input id="cb-qty" type="number" min="0" step="0.01" value=""></div></div>' +
+      '<div class="field"><label>سعر الوحدة (ج.م)</label><input id="cb-rate" type="number" min="0" step="1" value="0"></div>' +
+    '</div><datalist id="dl-cats">' + boqCats().map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn primary" id="cb-ok">إضافة</button><button class="btn" id="cb-cancel">إلغاء</button></div>';
+  openModal(html);
+  $("cb-ok").addEventListener("click", function(){
+    const name = $("cb-name").value.trim();
+    if (!name){ toast("وصف البند مطلوب", "err"); return; }
+    rec.boq.push({ code:"—", cat:$("cb-cat").value.trim()||"أعمال أخرى", name:name, unit:$("cb-unit").value.trim(),
+      qty:($("cb-qty").value.trim() === "" ? "" : parseNumberLoose($("cb-qty").value)), rate:parseNumberLoose($("cb-rate").value), custom:true });
+    saveRecord(rec).then(function(){ renderBoqEditor(rec); });
+    closeModal();
+  });
+  $("cb-cancel").addEventListener("click", function(){ closeModal(); });
+}
+
+/* ------------------------- 17. الحذف والمحذوفات ------------------------- */
+function askDelete(id){
+  const rec = State.records.find(function(r){ return r.id===id; });
+  if (!rec) return;
+  const html = '<h3>حذف المبنى</h3>' +
+    '<p class="muted" style="margin:6px 0 10px">«' + esc(rec.name) + '» هيتنقل للمحذوفات بكل عيوبه وصوره ومقايسته. تقدر ترجّعه من تبويب «المحذوفات».</p>' +
+    '<div class="btn-row"><button class="btn danger" id="del-ok">حذف</button><button class="btn" id="del-no">إلغاء</button></div>';
+  openModal(html);
+  $("del-ok").addEventListener("click", async function(){
+    closeModal();
+    await doDelete(id);
+  });
+  $("del-no").addEventListener("click", function(){ closeModal(); });
+}
+async function doDelete(id){
+  const rec = State.records.find(function(r){ return r.id===id; });
+  if (!rec) return;
+  const photos = [];
+  (rec.defects||[]).forEach(function(d){ if (d.photoId && State.photos.get(d.photoId)) photos.push({ photoId:d.photoId, blob:State.photos.get(d.photoId) }); });
+  const item = { id:rec.id, record:rec, photos:photos, deletedAt:new Date().toISOString() };
+  await dbPut("trash", item);
+  State.trash.unshift(item);
+  State.records = State.records.filter(function(r){ return r.id!==id; });
+  await dbDelete("records", id);
+  await logChange("delete", rec.id, rec.name, "نُقل إلى المحذوفات");
+  if (State.reportId===id) State.reportId = State.records[0] ? State.records[0].id : null;
+  renderBuildings(); renderDash();
+  toast("اتنقل للمحذوفات", "ok");
+}
+function renderTrash(){
+  const box = $("trash-list");
+  if (!State.trash.length){ box.innerHTML = '<div class="empty">المحذوفات فاضية.</div>'; return; }
+  box.innerHTML = State.trash.map(function(it){
+    const r = it.record || {};
+    return '<div class="rec" data-tid="' + esc(it.id) + '">' +
+      '<div class="r-top"><div><div class="r-name">' + esc(r.name||"بدون اسم") + '</div>' +
+      '<div class="r-meta">اتحذف: ' + fmtDateTime(it.deletedAt) + ' — ' + fmtNum((r.defects||[]).length) + ' عيب</div></div>' +
+      '<span class="badge unknown">محذوف</span></div>' +
+      '<div class="r-acts"><button class="btn sm teal" data-restore="' + esc(it.id) + '">استرجاع</button>' +
+      '<button class="btn sm danger" data-purge="' + esc(it.id) + '">حذف نهائي</button></div></div>';
+  }).join("");
+  Array.from(box.querySelectorAll("[data-restore]")).forEach(function(b){
+    b.addEventListener("click", function(){ restoreTrash(b.getAttribute("data-restore")); });
+  });
+  Array.from(box.querySelectorAll("[data-purge]")).forEach(function(b){
+    b.addEventListener("click", function(){ askPurge(b.getAttribute("data-purge")); });
+  });
+}
+async function restoreTrash(tid){
+  const it = State.trash.find(function(x){ return x.id===tid; });
+  if (!it) return;
+  const rec = it.record;
+  rec.updatedAt = new Date().toISOString();
+  await dbPut("records", rec);
+  await dbBulkPut("photos", (it.photos||[]).map(function(p){ return { photoId:p.photoId, recordId:rec.id, blob:p.blob }; }));
+  (it.photos||[]).forEach(function(p){ State.photos.set(p.photoId, p.blob); });
+  State.records.unshift(rec);
+  State.trash = State.trash.filter(function(x){ return x.id!==tid; });
+  await dbDelete("trash", tid);
+  await logChange("restore", rec.id, rec.name, "استُرجِع من المحذوفات");
+  renderTrash(); renderBuildings(); renderDash();
+  toast("تم الاسترجاع", "ok");
+}
+function askPurge(tid){
+  const it = State.trash.find(function(x){ return x.id===tid; });
+  if (!it) return;
+  const html = '<h3>حذف نهائي</h3><p class="muted" style="margin:6px 0 10px">ده مش هيرجع. اكتب كلمة «حذف» للتأكيد.</p>' +
+    '<input id="purge-word" placeholder="حذف">' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn danger" id="purge-ok">حذف نهائي</button><button class="btn" id="purge-no">إلغاء</button></div>';
+  openModal(html);
+  $("purge-no").addEventListener("click", function(){ closeModal(); });
+  $("purge-ok").addEventListener("click", async function(){
+    if (normAr($("purge-word").value) !== "حذف"){ toast("اكتب «حذف» للتأكيد", "err"); return; }
+    closeModal();
+    const item = State.trash.find(function(x){ return x.id===tid; });
+    for (const p of (item.photos||[])){ try { await dbDelete("photos", p.photoId); } catch(e){} State.photos.delete(p.photoId); }
+    await dbDelete("trash", tid);
+    State.trash = State.trash.filter(function(x){ return x.id!==tid; });
+    await logChange("delete", item.record.id, item.record.name, "حذف نهائي من المحذوفات");
+    renderTrash();
+    toast("اتحذف نهائياً");
+  });
+}
+function renderLog(){
+  const f = $("log-filter") ? $("log-filter").value : "";
+  const rows = State.log.filter(function(l){ return !f || l.action===f; }).slice(0, 300);
+  $("log-list").innerHTML = rows.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>التاريخ</th><th>الحركة</th><th>المبنى</th><th>التفاصيل</th></tr></thead><tbody>' +
+    rows.map(function(l){
+      return '<tr><td class="num" style="white-space:nowrap">' + fmtDateTime(l.ts) + '</td><td>' + esc(ACTION_LABEL[l.action]||l.action) + '</td><td>' + esc(l.name||"—") + '</td><td>' + esc(l.summary||"") + '</td></tr>';
+    }).join("") + '</tbody></table></div>' : '<div class="empty">مفيش حركات مسجلة.</div>';
+}
+
+/* ------------------------- 18. كاتب XLSX (بدون أي مكتبة) ------------------------- */
+const CRC_TABLE = (function(){
+  const t = new Uint32Array(256);
+  for (let n=0;n<256;n++){
+    let c = n;
+    for (let k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes){
+  let c = 0xFFFFFFFF;
+  for (let i=0;i<bytes.length;i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function strBytes(s){ return new TextEncoder().encode(s); }
+function zipStore(files){
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours()<<11) | (now.getMinutes()<<5) | Math.floor(now.getSeconds()/2)) & 0xFFFF;
+  const dosDate = (((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate()) & 0xFFFF;
+  files.forEach(function(f){
+    const nameBytes = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, dosTime, true);
+    dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    parts.push(lh, data);
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    central.push(ch);
+    offset += lh.length + data.length;
+  });
+  let cdSize = 0;
+  central.forEach(function(c){ cdSize += c.length; });
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const all = parts.concat(central, [eocd]);
+  let total = 0; all.forEach(function(p){ total += p.length; });
+  const out = new Uint8Array(total);
+  let pos = 0; all.forEach(function(p){ out.set(p, pos); pos += p.length; });
+  return out;
+}
+function xmlEsc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&apos;"}[c];
+  }).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+}
+function colLetter(n){
+  let s = "";
+  while (n > 0){ const m = (n-1)%26; s = String.fromCharCode(65+m) + s; n = Math.floor((n-1)/26); }
+  return s;
+}
+function sheetXml(sheet){
+  const rows = sheet.rows || [];
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView rightToLeft="1" tabSelected="1" workbookViewId="0">' +
+    (sheet.freeze === false ? '' : '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>') +
+    '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>';
+  if (sheet.widths && sheet.widths.length){
+    x += '<cols>' + sheet.widths.map(function(w,i){ return '<col min="' + (i+1) + '" max="' + (i+1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
+  }
+  x += '<sheetData>';
+  rows.forEach(function(row, ri){
+    x += '<row r="' + (ri+1) + '">';
+    row.forEach(function(cell, ci){
+      const ref = colLetter(ci+1) + (ri+1);
+      if (cell == null || cell === "") { return; }
+      if (typeof cell === "object" && cell !== null && cell.t === "n"){
+        x += '<c r="' + ref + '"' + (cell.s!=null?' s="'+cell.s+'"':'') + '><v>' + Number(cell.v) + '</v></c>';
+        return;
+      }
+      if (typeof cell === "number"){
+        x += '<c r="' + ref + '"><v>' + cell + '</v></c>';
+        return;
+      }
+      const style = (ri===0 && sheet.boldHeader!==false) ? ' s="1"' : '';
+      x += '<c r="' + ref + '" t="inlineStr"' + style + '><is><t xml:space="preserve">' + xmlEsc(cell) + '</t></is></c>';
+    });
+    x += '</row>';
+  });
+  x += '</sheetData></worksheet>';
+  return x;
+}
+function buildXlsx(sheets){
+  const enc = new TextEncoder();
+  const files = [];
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    sheets.map(function(s,i){ return '<Override PartName="/xl/worksheets/sheet' + (i+1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>';
+  files.push({ name:"[Content_Types].xml", data: enc.encode(ct) });
+  files.push({ name:"_rels/.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') });
+  const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map(function(s,i){ return '<sheet name="' + xmlEsc(s.name.slice(0,31)) + '" sheetId="' + (i+1) + '" r:id="rId' + (i+1) + '"/>'; }).join("") +
+    '</sheets></workbook>';
+  files.push({ name:"xl/workbook.xml", data: enc.encode(wb) });
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map(function(s,i){ return '<Relationship Id="rId' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i+1) + '.xml"/>'; }).join("") +
+    '<Relationship Id="rId' + (sheets.length+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+  files.push({ name:"xl/_rels/workbook.xml.rels", data: enc.encode(rels) });
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  files.push({ name:"xl/styles.xml", data: enc.encode(styles) });
+  sheets.forEach(function(s,i){ files.push({ name:"xl/worksheets/sheet" + (i+1) + ".xml", data: enc.encode(sheetXml(s)) }); });
+  return new Blob([zipStore(files)], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function downloadBlob(filename, blob){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+}
+
+/* ------------------------- 19. قارئ ZIP و XLSX (بدون أي مكتبة) ------------------------- */
+function inflateRaw(data){
+  let pos = 0, bitbuf = 0, bitcnt = 0;
+  const out = [];
+  function bits(need){
+    let val = bitbuf, cnt = bitcnt;
+    while (cnt < need){ if (pos >= data.length) throw new Error("ملف مضغوط غير مكتمل"); val |= data[pos++] << cnt; cnt += 8; }
+    bitbuf = val >>> need; bitcnt = cnt - need;
+    return val & ((1 << need) - 1);
+  }
+  function buildHuff(lengths, n){
+    const counts = new Array(16).fill(0), symbols = [];
+    for (let i=0;i<n;i++) counts[lengths[i]]++;
+    counts[0] = 0;
+    const offs = new Array(16).fill(0);
+    for (let i=1;i<16;i++) offs[i] = offs[i-1] + counts[i-1];
+    for (let i=0;i<n;i++) if (lengths[i]) symbols[offs[lengths[i]]++] = i;
+    return { counts:counts, symbols:symbols };
+  }
+  function decode(h){
+    let code = 0, first = 0, index = 0;
+    for (let len=1; len<=15; len++){
+      code |= bits(1);
+      const count = h.counts[len];
+      if (code - first < count) return h.symbols[index + (code - first)];
+      index += count; first = (first + count) << 1; code <<= 1;
+    }
+    throw new Error("كود ضغط غير صالح");
+  }
+  const LBASE=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const LEXT=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DBASE=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  const DEXT=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let fixedL = null, fixedD = null;
+  function fixedTrees(){
+    const l = new Array(288);
+    for (let i=0;i<144;i++) l[i]=8;
+    for (let i=144;i<256;i++) l[i]=9;
+    for (let i=256;i<280;i++) l[i]=7;
+    for (let i=280;i<288;i++) l[i]=8;
+    fixedL = buildHuff(l, 288);
+    fixedD = buildHuff(new Array(30).fill(5), 30);
+  }
+  function inflateBlock(L, D){
+    while (true){
+      const sym = decode(L);
+      if (sym === 256) return;
+      if (sym < 256) out.push(sym);
+      else {
+        const li = sym - 257;
+        if (li >= 29) throw new Error("رمز طول غير صالح");
+        const len = LBASE[li] + bits(LEXT[li]);
+        const ds = decode(D);
+        const dist = DBASE[ds] + bits(DEXT[ds]);
+        for (let i=0;i<len;i++) out.push(out[out.length - dist]);
+      }
+    }
+  }
+  let last = 0;
+  while (!last){
+    last = bits(1);
+    const type = bits(2);
+    if (type === 0){
+      bitbuf = 0; bitcnt = 0;
+      const len = data[pos] | (data[pos+1] << 8);
+      pos += 4;
+      for (let i=0;i<len;i++) out.push(data[pos++]);
+    } else if (type === 1){
+      if (!fixedL) fixedTrees();
+      inflateBlock(fixedL, fixedD);
+    } else if (type === 2){
+      const hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+      const order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      const clen = new Array(19).fill(0);
+      for (let i=0;i<hclen;i++) clen[order[i]] = bits(3);
+      const ch = buildHuff(clen, 19);
+      const lens = [];
+      while (lens.length < hlit + hdist){
+        const sym = decode(ch);
+        if (sym < 16) lens.push(sym);
+        else if (sym === 16){ const prev = lens[lens.length-1]; let r = 3 + bits(2); while (r--) lens.push(prev); }
+        else if (sym === 17){ let r = 3 + bits(3); while (r--) lens.push(0); }
+        else { let r = 11 + bits(7); while (r--) lens.push(0); }
+      }
+      inflateBlock(buildHuff(lens.slice(0,hlit), hlit), buildHuff(lens.slice(hlit), hdist));
+    } else throw new Error("نوع بلوك ضغط غير مدعوم");
+  }
+  return new Uint8Array(out);
+}
+function unzip(bytes){
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= 0; i--){
+    if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("الملف مش ZIP صالح (مش ملف إكسل)");
+  const count = dv.getUint16(eocd + 10, true);
+  const cdOff = dv.getUint32(eocd + 16, true);
+  const entries = {};
+  let p = cdOff;
+  for (let i=0;i<count;i++){
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("بنية ZIP غير متوقعة");
+    const method = dv.getUint16(p + 10, true);
+    const csize = dv.getUint32(p + 20, true);
+    const nameLen = dv.getUint16(p + 28, true);
+    const extraLen = dv.getUint16(p + 30, true);
+    const commLen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
+    const lnameLen = dv.getUint16(lho + 26, true);
+    const lextraLen = dv.getUint16(lho + 28, true);
+    const dataStart = lho + 30 + lnameLen + lextraLen;
+    const raw = bytes.subarray(dataStart, dataStart + csize);
+    try { entries[name] = method === 0 ? raw : inflateRaw(raw); } catch(e){ entries[name] = new Uint8Array(0); }
+    p += 46 + nameLen + extraLen + commLen;
+  }
+  return entries;
+}
+function xmlText(bytes){ return bytes ? new TextDecoder("utf-8").decode(bytes) : ""; }
+function colIndexFromRef(ref){
+  const letters = String(ref||"").replace(/[^A-Z]/g, "");
+  let n = 0;
+  for (let i=0;i<letters.length;i++) n = n*26 + (letters.charCodeAt(i) - 64);
+  return Math.max(0, n-1);
+}
+function parseSheetXml(xml, shared){
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("ملف الإكسل فيه خطأ في البنية");
+  const rows = [];
+  const rowEls = Array.from(doc.getElementsByTagName("row"));
+  rowEls.forEach(function(rowEl){
+    const r = parseInt(rowEl.getAttribute("r") || (rows.length+1), 10) - 1;
+    const cells = Array.from(rowEl.getElementsByTagName("c"));
+    const arr = [];
+    cells.forEach(function(c){
+      const ci = colIndexFromRef(c.getAttribute("r"));
+      const t = c.getAttribute("t");
+      let v = "";
+      if (t === "inlineStr"){
+        const ts = c.getElementsByTagName("t");
+        v = ts.length ? ts[0].textContent : "";
+      } else {
+        const ve = c.getElementsByTagName("v");
+        const raw = ve.length ? ve[0].textContent : "";
+        if (t === "s"){ const idx = parseInt(raw, 10); v = shared[idx] != null ? shared[idx] : ""; }
+        else if (t === "str" || t === "e") v = raw;
+        else if (raw !== "" && isFinite(Number(raw))) v = Number(raw);
+        else v = raw;
+      }
+      arr[ci] = v;
+    });
+    rows[r] = arr;
+  });
+  for (let i=0;i<rows.length;i++) if (!rows[i]) rows[i] = [];
+  return rows;
+}
+function readXlsx(arrayBuffer){
+  const bytes = new Uint8Array(arrayBuffer);
+  const entries = unzip(bytes);
+  const wbXml = xmlText(entries["xl/workbook.xml"]);
+  if (!wbXml) throw new Error("الملف مش إكسل بصيغة xlsx");
+  const wbDoc = new DOMParser().parseFromString(wbXml, "application/xml");
+  const sheetEls = Array.from(wbDoc.getElementsByTagName("sheet"));
+  const relsXml = xmlText(entries["xl/_rels/workbook.xml.rels"]);
+  const relMap = {};
+  if (relsXml){
+    const rd = new DOMParser().parseFromString(relsXml, "application/xml");
+    Array.from(rd.getElementsByTagName("Relationship")).forEach(function(r){
+      relMap[r.getAttribute("Id")] = r.getAttribute("Target");
+    });
+  }
+  let shared = [];
+  if (entries["xl/sharedStrings.xml"]){
+    const sd = new DOMParser().parseFromString(xmlText(entries["xl/sharedStrings.xml"]), "application/xml");
+    shared = Array.from(sd.getElementsByTagName("si")).map(function(si){
+      return Array.from(si.getElementsByTagName("t")).map(function(t){ return t.textContent; }).join("");
+    });
+  }
+  const out = [];
+  sheetEls.forEach(function(s, i){
+    const rid = s.getAttribute("r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+    let target = relMap[rid] || ("worksheets/sheet" + (i+1) + ".xml");
+    target = String(target).replace(/^\/?xl\//, "").replace(/^\.\//, "");
+    const path = "xl/" + target;
+    const data = entries[path] || entries["xl/worksheets/sheet" + (i+1) + ".xml"];
+    if (!data) return;
+    out.push({ name: s.getAttribute("name") || ("Sheet" + (i+1)), rows: parseSheetXml(xmlText(data), shared) });
+  });
+  return out;
+}
+function excelSerialToISO(n){
+  const d = new Date(Date.UTC(1899, 11, 30) + Math.round(n) * 86400000);
+  return d.toISOString().slice(0,10);
+}
+function parseLooseDate(v){
+  if (v == null || v === "") return "";
+  if (typeof v === "number" && v > 20000 && v < 90000) return excelSerialToISO(v);
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if (m) return m[1] + "-" + String(m[2]).padStart(2,"0") + "-" + String(m[3]).padStart(2,"0");
+  m = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+  if (m) return m[3] + "-" + String(m[2]).padStart(2,"0") + "-" + String(m[1]).padStart(2,"0");
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) return d.toISOString().slice(0,10);
+  return "";
+}
+
+/* ------------------------- 20. خريطة الأعمدة (تصدير = استيراد) ------------------------- */
+const RECORD_COLUMNS = [
+  { key:"code",          header:"كود المبنى",              aliases:["كود المبنى","الكود","كود"], w:16 },
+  { key:"name",          header:"اسم المبنى",              aliases:["اسم المبنى","المبنى","الاسم"], w:30 },
+  { key:"entity",        header:"الجهة / المصلحة",         aliases:["الجهة المصلحة","الجهة","المصلحة","الجهة التابعة"], w:26 },
+  { key:"sector",        header:"القطاع",                  aliases:["القطاع"], w:16 },
+  { key:"central",       header:"الإدارة المركزية",         aliases:["الادارة المركزية","إدارة مركزية"], w:20 },
+  { key:"general",       header:"الإدارة العامة",           aliases:["الادارة العامة","إدارة عامة"], w:20 },
+  { key:"gov",           header:"المحافظة",                aliases:["المحافظة","محافظة"], w:16 },
+  { key:"authority",     header:"جهة الولاية",             aliases:["جهة الولاية","جهة التبعية","التبعية"], w:18 },
+  { key:"coords",        header:"الإحداثيات",              aliases:["الاحداثيات","احداثيات","الموقع"], w:22 },
+  { key:"floors",        header:"عدد الطوابق",             aliases:["عدد الطوابق","الطوابق","عدد الادوار"], w:12 },
+  { key:"area",          header:"مساحة الدور (م²)",         aliases:["مساحة الدور","مساحة المبني","المساحة"], w:16 },
+  { key:"height",        header:"ارتفاع الدور (م)",          aliases:["ارتفاع الدور","الارتفاع"], w:14 },
+  { key:"inspector",     header:"اسم المعاين",              aliases:["اسم المعاين","المعاين","المهندس"], w:20 },
+  { key:"inspectionDate",header:"تاريخ المعاينة",            aliases:["تاريخ المعاينة","التاريخ","تاريخ المعاينه"], w:14 },
+  { key:"reportNo",      header:"رقم التقرير",              aliases:["رقم التقرير","رقم التقرير الفني"], w:16 },
+  { key:"status",        header:"الحالة الفنية",            aliases:["الحالة الفنية","الحالة","التصنيف"], w:20 },
+  { key:"defectsCount",  header:"عدد العيوب",              aliases:["عدد العيوب","العيوب"], w:12 },
+  { key:"totalBoq",      header:"إجمالي المقايسة (ج.م)",     aliases:["اجمالي المقايسة","إجمالي المقايسة","التكلفة","الاجمالي"], w:18 },
+  { key:"desc",          header:"وصف عام",                 aliases:["وصف عام","الوصف","ملاحظات"], w:34 }
+];
+function normStatusText(v){
+  const n = normAr(v);
+  if (!n) return null;
+  if (n.indexOf("معاينه انشاييه")>=0 || n.indexOf("معاينه انشائيه")>=0 || n.indexOf("انشائي")>=0) return "structural";
+  if (n.indexOf("عاجل")>=0 || n.indexOf("حرج")>=0) return "urgent";
+  if (n.indexOf("متوسط")>=0) return "moderate";
+  if (n.indexOf("جيد")>=0) return "good";
+  if (n.indexOf("غير محدد")>=0) return "unknown";
+  return null;
+}
+function headerIndexMap(headerRow){
+  const map = {};
+  (headerRow||[]).forEach(function(h, i){
+    const nh = normHeader(h);
+    if (!nh) return;
+    RECORD_COLUMNS.forEach(function(col){
+      if (map[col.key] != null) return;
+      const cands = [col.header].concat(col.aliases||[]).map(normHeader);
+      if (cands.indexOf(nh) >= 0) map[col.key] = i;
+    });
+  });
+  return map;
+}
+function recordToRow(rec){
+  const t = boqTotals(rec);
+  return RECORD_COLUMNS.map(function(col){
+    if (col.key === "status") return STATUS_META[statusOf(rec)].label;
+    if (col.key === "defectsCount") return (rec.defects||[]).length;
+    if (col.key === "totalBoq") return (t.grand == null ? "" : t.grand);
+    if (col.key === "area" || col.key === "floors" || col.key === "height") return Number(rec[col.key])||0;
+    return rec[col.key] == null ? "" : String(rec[col.key]);
+  });
+}
+function rowToRecord(row, map){
+  const get = function(k){ return (map[k]!=null && row[map[k]]!=null) ? row[map[k]] : ""; };
+  const rec = blankRecord();
+  rec.code = String(get("code")||"").trim();
+  rec.name = String(get("name")||"").trim();
+  rec.entity = String(get("entity")||"").trim();
+  rec.sector = String(get("sector")||"").trim();
+  rec.central = String(get("central")||"").trim();
+  rec.general = String(get("general")||"").trim();
+  rec.gov = String(get("gov")||"").trim();
+  rec.authority = String(get("authority")||"").trim();
+  rec.coords = String(get("coords")||"").trim();
+  rec.floors = parseNumberLoose(get("floors"));
+  rec.area = parseNumberLoose(get("area"));
+  rec.height = parseNumberLoose(get("height"));
+  rec.inspector = String(get("inspector")||"").trim();
+  rec.inspectionDate = parseLooseDate(get("inspectionDate")) || "";
+  rec.reportNo = String(get("reportNo")||"").trim();
+  rec.desc = String(get("desc")||"").trim();
+  const st = normStatusText(get("status"));
+  rec.status = st || "unknown";
+  rec.statusReasons = st ? [] : ["الحالة في الملف غير معروفة أو فاضية — محتاجة مراجعة."];
+  rec.importedTotal = parseNumberLoose(get("totalBoq"));
+  rec.importedDefectCount = parseNumberLoose(get("defectsCount"));
+  return rec;
+}
+function matchKey(rec){
+  const rn = normAr(rec.reportNo||"");
+  if (rn) return "R:" + rn;
+  const nm = normAr(rec.name||"");
+  const gov = normAr(rec.gov||"");
+  if (nm && gov) return "NG:" + nm + "|" + gov;
+  const ent = normAr(rec.entity||"");
+  if (nm && ent) return "NE:" + nm + "|" + ent;
+  const code = normAr(rec.code||"");
+  if (code) return "C:" + code;
+  return "";
+}
+
+/* ------------------------- 21. تصدير / استيراد سجل المباني ------------------------- */
+function exportRegister(){
+  if (!State.records.length){ toast("مفيش سجلات للتصدير", "err"); return; }
+  const rows = [RECORD_COLUMNS.map(function(c){ return c.header; })].concat(State.records.map(recordToRow));
+  const blob = buildXlsx([{ name:"سجل المباني", rows:rows, widths:RECORD_COLUMNS.map(function(c){ return c.w; }) }]);
+  downloadBlob("سجل-المباني-" + todayISO() + ".xlsx", blob);
+  logChange("backup", "", "", "تصدير سجل المباني إكسل (" + State.records.length + " مبنى)");
+  toast("تم تصدير السجل", "ok");
+}
+function openRegisterImport(){
+  $("register-file").value = "";
+  $("register-file").click();
+}
+async function handleRegisterFile(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  try {
+    toast("جاري قراءة الملف…");
+    let sheets;
+    if (/\.csv$/i.test(f.name)){
+      const text = await f.text();
+      sheets = [{ name:"csv", rows: csvToRows(text) }];
+    } else {
+      sheets = readXlsx(await f.arrayBuffer());
+    }
+    if (!sheets.length) throw new Error("الملف فاضي");
+    const sheet = sheets[0];
+    if (!sheet.rows.length) throw new Error("الشيت فاضي");
+    const map = headerIndexMap(sheet.rows[0]);
+    if (map.name == null && map.code == null) throw new Error("مفيش عمود «اسم المبنى» ولا «كود المبنى» — اتأكد إن ده سجل المباني");
+    const parsed = sheet.rows.slice(1).filter(function(r){ return r && r.some(function(c){ return String(c==null?"":c).trim() !== ""; }); })
+      .map(function(r){ return rowToRecord(r, map); });
+    if (!parsed.length) throw new Error("مفيش صفوف فيها بيانات");
+    showRegisterPreview(parsed, map);
+  } catch(e){
+    $("register-result").innerHTML = '<div class="alert err">تعذر الاستيراد: ' + esc(e.message) + '</div>';
+    toast("تعذر الاستيراد", "err");
+  }
+}
+function csvToRows(text){
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i=0;i<text.length;i++){
+    const ch = text[i];
+    if (q){
+      if (ch === '"' && text[i+1] === '"'){ cur += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') q = true;
+      else if (ch === ","){ row.push(cur); cur = ""; }
+      else if (ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+      else if (ch !== "\r") cur += ch;
+    }
+  }
+  if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+function showRegisterPreview(parsed, map){
+  const existing = {};
+  State.records.forEach(function(r){ const k = matchKey(r); if (k) existing[k] = r; });
+  let dup = 0, unknown = 0;
+  parsed.forEach(function(p){
+    const k = matchKey(p);
+    p._match = k && existing[k] ? existing[k] : null;
+    if (p._match) dup++;
+    if (statusOf(p) === "unknown") unknown++;
+  });
+  const html = '<h3>معاينة استيراد سجل المباني</h3>' +
+    '<div class="alert info" style="margin-top:8px">' + fmtNum(parsed.length) + ' صف — مطابق لسجلات موجودة: ' + fmtNum(dup) + ' — حالة غير محددة: ' + fmtNum(unknown) + '</div>' +
+    '<div class="field" style="margin-bottom:8px"><label>قرار الصفوف المطابقة</label>' +
+      '<select id="dup-mode"><option value="skip">تخطي الموجود (الافتراضي)</option><option value="update">تحديث الموجود</option><option value="add">إضافة كجديد</option></select></div>' +
+    '<div style="max-height:40vh;overflow:auto"><table class="tbl"><thead><tr><th>الاسم</th><th>المحافظة</th><th>الحالة</th><th>مطابق؟</th></tr></thead><tbody>' +
+      parsed.map(function(p){
+        return '<tr' + (p._match?' style="background:#fffbeb"':'') + '><td>' + esc(p.name||p.code||"—") + '</td><td>' + esc(p.gov||"—") + '</td>' +
+          '<td><span class="badge ' + statusOf(p) + '">' + esc(STATUS_META[statusOf(p)].short) + '</span></td>' +
+          '<td>' + (p._match ? "موجود: " + esc(p._match.name||"") : "جديد") + '</td></tr>';
+      }).join("") + '</tbody></table></div>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn primary" id="reg-ok">اعتماد الاستيراد</button><button class="btn" id="reg-no">إلغاء</button></div>';
+  $("register-result").innerHTML = html;
+  $("reg-no").addEventListener("click", function(){ $("register-result").innerHTML = ""; });
+  $("reg-ok").addEventListener("click", async function(){
+    const mode = $("dup-mode").value;
+    let added = 0, updated = 0, skipped = 0;
+    for (const p of parsed){
+      if (p._match && mode === "skip"){ skipped++; continue; }
+      if (p._match && mode === "update"){
+        const target = p._match;
+        ["code","name","entity","sector","central","general","gov","authority","coords","inspector","inspectionDate","reportNo","desc"].forEach(function(k){
+          if (p[k]) target[k] = p[k];
+        });
+        ["floors","area","height"].forEach(function(k){ if (p[k]) target[k] = p[k]; });
+        if (p.status && p.status !== "unknown"){ target.status = p.status; target.statusReasons = p.statusReasons; }
+        await saveRecord(target, null);
+        updated++;
+      } else {
+        p.id = uid("bld");
+        if (!p.inspectionDate) p.inspectionDate = todayISO();
+        await saveRecord(p, null);
+        added++;
+      }
+    }
+    await logChange("import", "", "", "استيراد سجل مباني: أضيف " + added + "، تحدّث " + updated + "، تخطي " + skipped);
+    $("register-result").innerHTML = '<div class="alert ok">تم: أضيف ' + added + '، تحدّث ' + updated + '، اتخطى ' + skipped + '.</div>';
+    renderBuildings(); renderDash();
+    toast("تم الاستيراد", "ok");
+  });
+}
+
+/* ------------------------- 22. قالب المعاين ------------------------- */
+const INTAKE_BUILDING_COLS = ["كود المبنى","اسم المبنى","الجهة / المصلحة","القطاع","الإدارة المركزية","الإدارة العامة","المحافظة","جهة الولاية","الإحداثيات","عدد الطوابق","مساحة الدور (م²)","ارتفاع الدور (م)","اسم المعاين","تاريخ المعاينة","رقم التقرير","وصف عام"];
+const INTAKE_DEFECT_COLS = ["كود المبنى","نوع العيب","الموقع (الدور أو الفراغ)","الشدة","الكمية","الوحدة","ملاحظة","ملف الصورة"];
+const INTAKE_BOQ_COLS = ["كود المبنى","كود البند","الكمية","سعر الوحدة (ج.م)"];
+function downloadIntakeTemplate(){
+  const guide = [
+    ["دليل استخدام قالب المعاينة"],
+    ["1) املأ شيت «المباني»: كل مبنى في صف، و«كود المبنى» مطلوب وفريد."],
+    ["2) املأ شيت «العيوب»: كل عيب في صف، واكتب نفس «كود المبنى» عشان العيب يتربط بالمبنى."],
+    ["3) «نوع العيب» يفضل من القائمة اللي في عمود النوع في المنظومة. لو كتبت نوع تاني هيتسجل كنص حر وحالته «غير محدد»."],
+    ["4) «الشدة»: إنشائي أو عاجل أو متوسط. لو سيبتها فاضية بتتأخد من نوع العيب."],
+    ["5) صور العيوب: سمّي كل صورة بنفس الاسم اللي كتبته في عمود «ملف الصورة»، وحط الصور مع الملف في نفس المجلد."],
+    ["6) شيت «المقايسة» اختياري: اكتب كود البند من الكتالوج والكمية والسعر. لو الكود مش موجود بيتسجل كبند حر بسعره."],
+    ["7) في المنظومة: «البيانات والنسخ» ← «استيراد مخرجات المعاين» واختار ملف الإكسل وكل الصور مرة واحدة."]
+  ];
+  const defectTypeList = [["أنواع العيوب المعتمدة في المنظومة","الشدة الافتراضية"]].concat(
+    DEFECT_TYPES.filter(function(t){ return t.key!=="other"; }).map(function(t){ return [t.label, SEV_LABEL[t.sev]]; })
+  );
+  const boqList = [["كود البند","القسم","البند","الوحدة","سعر الوحدة (ج.م)"]].concat(
+    BOQ_CATALOG.map(function(b){ return [b.code, b.cat, b.name, b.unit, b.rate]; })
+  );
+  const blob = buildXlsx([
+    { name:"المباني", rows:[INTAKE_BUILDING_COLS, ["B-001","مثال: مبنى الإدارة العامة","وزارة الموارد المائية والري","الري","إدارة مركزية","إدارة عامة","القاهرة","الوزارة","30.0444, 31.2357",3,300,3.5,"م. محمد أحمد","2026-12-26","RPT-2026-0001","مبنى إداري قديم"]], widths:[14,30,26,14,20,20,14,16,22,10,16,12,18,14,16,30] },
+    { name:"العيوب", rows:[INTAKE_DEFECT_COLS, ["B-001","تسريب أو عطل في الصرف والتغذية","الدور الأرضي — دورة مياه","عاجل",2,"عدد","تسريب واضح تحت الحوض","B-001-1.jpg"]], widths:[14,34,26,10,10,10,30,18] },
+    { name:"المقايسة", rows:[INTAKE_BOQ_COLS, ["B-001","BOQ-14",2,500]], widths:[14,14,12,18] },
+    { name:"دليل", rows:guide, widths:[110], freeze:false },
+    { name:"أنواع العيوب", rows:defectTypeList, widths:[46,16] },
+    { name:"كتالوج البنود", rows:boqList, widths:[12,16,60,10,16] }
+  ]);
+  downloadBlob("قالب-معاينة-المباني.xlsx", blob);
+  toast("تم تنزيل القالب", "ok");
+}
+
+/* ------------------------- 23. استيراد مخرجات المعاين ------------------------- */
+function openIntake(){
+  $("intake-files").value = "";
+  $("intake-files").click();
+}
+async function handleIntakeFiles(ev){
+  const files = Array.from(ev.target.files || []);
+  if (!files.length) return;
+  const images = files.filter(function(f){ return /^image\//.test(f.type); });
+  const sheetFile = files.find(function(f){ return /\.(xlsx|xls|csv)$/i.test(f.name); });
+  const out = $("intake-result");
+  if (!sheetFile){
+    out.innerHTML = '<div class="alert err">محتاج ملف إكسل (xlsx أو csv) مع الصور. مفيش ملف إكسل في الاختيار.</div>';
+    return;
+  }
+  try {
+    out.innerHTML = '<div class="alert info">جاري القراءة…</div>';
+    let sheets;
+    if (/\.csv$/i.test(sheetFile.name)) sheets = [{ name:"csv", rows: csvToRows(await sheetFile.text()) }];
+    else sheets = readXlsx(await sheetFile.arrayBuffer());
+    const byName = {};
+    sheets.forEach(function(s){ byName[normAr(s.name)] = s; });
+    const bSheet = byName[normAr("المباني")] || byName[normAr("مباني")] || sheets[0];
+    if (!bSheet) throw new Error("مفيش شيت «المباني»");
+    const bMap = headerIndexMap(bSheet.rows[0]);
+    if (bMap.name == null && bMap.code == null) throw new Error("شيت المباني مفيهوش عمود «كود المبنى» ولا «اسم المبنى»");
+    const buildings = bSheet.rows.slice(1).filter(function(r){ return r && r.some(function(c){ return String(c==null?"":c).trim()!==""; }); })
+      .map(function(r){ const rec = rowToRecord(r, bMap); rec._code = String(r[bMap.code!=null?bMap.code:0]||"").trim(); return rec; });
+
+    /* العيوب */
+    const dSheet = byName[normAr("العيوب")] || byName[normAr("عيوب")];
+    const defectsByCode = {};
+    let unknownTypes = 0;
+    if (dSheet && dSheet.rows.length > 1){
+      const hdr = dSheet.rows[0].map(normHeader);
+      const idx = function(names){
+        for (let i=0;i<names.length;i++){ const k = hdr.indexOf(normHeader(names[i])); if (k>=0) return k; }
+        return -1;
+      };
+      const iCode = idx(["كود المبنى","الكود"]), iType = idx(["نوع العيب","العيب","النوع"]),
+            iLoc = idx(["الموقع (الدور أو الفراغ)","الموقع","المكان"]), iSev = idx(["الشدة","الخطورة"]),
+            iQty = idx(["الكمية"]), iUnit = idx(["الوحدة"]), iNote = idx(["ملاحظة","الملاحظات"]), iImg = idx(["ملف الصورة","الصورة","اسم الصورة"]);
+      dSheet.rows.slice(1).forEach(function(r){
+        const code = String(r[iCode]||"").trim();
+        if (!code) return;
+        const typeText = String(r[iType]||"").trim();
+        const nt = normAr(typeText);
+        let typeKey = "other";
+        DEFECT_TYPES.forEach(function(t){ if (t.key!=="other" && normAr(t.label)===nt) typeKey = t.key; });
+        if (typeKey === "other" && nt){
+          DEFECT_TYPES.forEach(function(t){ if (t.key!=="other" && nt.indexOf(normAr(t.label).slice(0,14))>=0) typeKey = t.key; });
+        }
+        if (typeKey === "other" && typeText) unknownTypes++;
+        const sevText = normAr(r[iSev]);
+        let sev = null;
+        if (sevText.indexOf("انشاي")>=0) sev = "structural";
+        else if (sevText.indexOf("عاجل")>=0) sev = "urgent";
+        else if (sevText.indexOf("متوسط")>=0) sev = "moderate";
+        const t = defectType(typeKey);
+        const d = {
+          id: uid("def"), typeKey: typeKey, typeLabel: typeText || "عيب آخر",
+          location: String(r[iLoc]||"").trim(), severity: sev || t.sev,
+          qty: parseNumberLoose(r[iQty]), unit: String(r[iUnit]||"").trim() || t.unit,
+          note: String(r[iNote]||"").trim(), photoId: "", _img: iImg>=0 ? String(r[iImg]||"").trim() : ""
+        };
+        (defectsByCode[code] = defectsByCode[code] || []).push(d);
+      });
+    }
+    /* المقايسة */
+    const qSheet = byName[normAr("المقايسة")] || byName[normAr("مقايسة")] || byName[normAr("المقايسه")];
+    const boqByCode = {};
+    if (qSheet && qSheet.rows.length > 1){
+      const hdr = qSheet.rows[0].map(normHeader);
+      const idx = function(names){ for (let i=0;i<names.length;i++){ const k = hdr.indexOf(normHeader(names[i])); if (k>=0) return k; } return -1; };
+      const iCode = idx(["كود المبنى","الكود"]), iItem = idx(["كود البند","البند"]),
+            iQty = idx(["الكمية"]), iRate = idx(["سعر الوحدة (ج.م)","سعر الوحدة","السعر"]);
+      qSheet.rows.slice(1).forEach(function(r){
+        const code = String(r[iCode]||"").trim();
+        if (!code) return;
+        const itemCode = String(r[iItem]||"").trim();
+        const it = boqItem(itemCode);
+        const qRaw = (iQty >= 0) ? r[iQty] : "";
+        const qVal = (String(qRaw == null ? "" : qRaw).trim() === "") ? "" : parseNumberLoose(qRaw);
+        const row = it
+          ? { code:it.code, cat:it.cat, name:it.name, unit:it.unit, qty:qVal, rate:parseNumberLoose(r[iRate]) || it.rate }
+          : { code:itemCode || "—", cat:"أعمال أخرى", name:itemCode || "بند حر", unit:"", qty:qVal, rate:parseNumberLoose(r[iRate]), custom:true };
+        (boqByCode[code] = boqByCode[code] || []).push(row);
+      });
+    }
+    /* الصور بالاسم */
+    const imgByName = {};
+    images.forEach(function(f){ imgByName[normAr(f.name.replace(/\.[^.]+$/,""))] = f; });
+    let missingImages = 0;
+    Object.keys(defectsByCode).forEach(function(code){
+      defectsByCode[code].forEach(function(d){
+        if (d._img){
+          const key = normAr(String(d._img).replace(/\.[^.]+$/,""));
+          if (imgByName[key]) d._file = imgByName[key]; else { missingImages++; d._missing = true; }
+        }
+      });
+    });
+    showIntakePreview(buildings, defectsByCode, boqByCode, { unknownTypes:unknownTypes, missingImages:missingImages, imgCount:images.length });
+  } catch(e){
+    out.innerHTML = '<div class="alert err">تعذر قراءة الملف: ' + esc(e.message) + '</div>';
+  }
+}
+
+function showIntakePreview(buildings, defectsByCode, boqByCode, stats){
+  const existing = {};
+  State.records.forEach(function(r){ const k = matchKey(r); if (k) existing[k] = r; });
+  const codes = {};
+  buildings.forEach(function(b){
+    const k = b._code || "";
+    if (k) codes[k] = (codes[k]||0)+1;
+  });
+  const dupCodes = Object.keys(codes).filter(function(c){ return codes[c] > 1; });
+  buildings.forEach(function(b){
+    b._defects = defectsByCode[b._code] || [];
+    b._boq = boqByCode[b._code] || [];
+    const k = matchKey(b);
+    b._match = k && existing[k] ? existing[k] : null;
+  });
+  const dupRows = buildings.filter(function(b){ return b._match; }).length;
+  const html = '<div class="alert info">مباني: ' + fmtNum(buildings.length) + ' — عيوب: ' + fmtNum(buildings.reduce(function(a,b){return a+b._defects.length;},0)) +
+    ' — صور مربوطة: ' + fmtNum(stats.imgCount) + ' — صور ناقصة: ' + fmtNum(stats.missingImages) +
+    ' — أنواع غير معروفة: ' + fmtNum(stats.unknownTypes) + ' — مطابق لسجلات موجودة: ' + fmtNum(dupRows) +
+    (dupCodes.length ? ' — أكواد مكررة: ' + fmtNum(dupCodes.length) : '') + '</div>' +
+    '<div class="field" style="margin-bottom:8px"><label>قرار المباني المطابقة</label><select id="intake-dup"><option value="skip">تخطي الموجود (الافتراضي)</option><option value="update">تحديث الموجود</option><option value="add">إضافة كجديد</option></select></div>' +
+    '<div style="max-height:38vh;overflow:auto"><table class="tbl"><thead><tr><th>المبنى</th><th>الكود</th><th>عيوب</th><th>صور</th><th>الحالة</th><th>مطابق؟</th></tr></thead><tbody>' +
+    buildings.map(function(b, i){
+      const missing = b._defects.filter(function(d){ return d._missing; }).length;
+      const st = b._defects.length ? classify(b._defects).status : statusOf(b);
+      return '<tr' + (b._match?' style="background:#fffbeb"':'') + '><td>' + esc(b.name||"—") + '</td><td>' + esc(b._code||"—") + '</td>' +
+        '<td>' + fmtNum(b._defects.length) + '</td><td>' + fmtNum(b._defects.filter(function(d){return d._file;}).length) + (missing?' <span style="color:#b91c1c">(' + missing + ' ناقصة)</span>':'') + '</td>' +
+        '<td><span class="badge ' + st + '">' + esc(STATUS_META[st].short) + '</span></td>' +
+        '<td>' + (b._match ? "موجود: " + esc(b._match.name||"") : "جديد") + '</td></tr>';
+    }).join("") + '</tbody></table></div>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn primary" id="intake-ok">اعتماد الاستيراد</button><button class="btn" id="intake-no">إلغاء</button></div>';
+  $("intake-result").innerHTML = html;
+  $("intake-no").addEventListener("click", function(){ $("intake-result").innerHTML = ""; });
+  $("intake-ok").addEventListener("click", async function(){
+    const mode = $("intake-dup").value;
+    let added = 0, updated = 0, skipped = 0, imgs = 0, miss = 0;
+    const results = [];
+    for (const b of buildings){
+      if (b._match && mode === "skip"){ skipped++; results.push({ name:b.name, res:"اتخطى (موجود)" }); continue; }
+      let target;
+      if (b._match && mode === "update"){ target = b._match; updated++; }
+      else { target = b; target.id = uid("bld"); added++; }
+      ["code","name","entity","sector","central","general","gov","authority","coords","inspector","inspectionDate","reportNo","desc"].forEach(function(k){
+        if (b[k]) target[k] = b[k];
+      });
+      ["floors","area","height"].forEach(function(k){ if (b[k]) target[k] = b[k]; });
+      if (!target.inspectionDate) target.inspectionDate = todayISO();
+      target.defects = target.defects || [];
+      /* العيوب: أضف اللي مش موجود (بالموقع+النوع) */
+      for (const d of b._defects){
+        const sig = function(x){ return (x.typeKey||"") + "|" + normAr(x.location||"") + "|" + (x.qty||0); };
+        if (mode === "update" && target.defects.some(function(x){ return sig(x)===sig(d); })) continue;
+        let photoId = "";
+        if (d._file){
+          try { photoId = await addPhoto(d._file, target.id, "defect", d.id); imgs++; }
+          catch(e){ photoId = ""; }
+        }
+        if (!photoId && d._img) miss++;
+        const clean = { id:uid("def"), typeKey:d.typeKey, typeLabel:d.typeLabel, location:d.location, severity:d.severity, qty:d.qty, unit:d.unit, note:d.note, photoId:photoId };
+        target.defects.push(clean);
+      }
+      if (b._boq && b._boq.length){
+        target.boq = target.boq || [];
+        b._boq.forEach(function(row){
+          if (!target.boq.some(function(x){ return x.code===row.code && x.name===row.name; })) target.boq.push(row);
+        });
+      }
+      const cls = classify(target.defects);
+      target.status = cls.status; target.statusReasons = cls.reasons;
+      await saveRecord(target, null);
+      results.push({ name:b.name, res:(b._match && mode==="update") ? "اتحدّث" : "اتضاف", defects:b._defects.length });
+    }
+    await logChange("import", "", "", "استيراد مخرجات معاين: " + added + " جديد، " + updated + " تحديث، " + skipped + " تخطي");
+    $("intake-result").innerHTML = '<div class="alert ok">تم: أضيف ' + added + ' مبنى، تحدّث ' + updated + '، اتخطى ' + skipped + '، صور مربوطة ' + imgs + (miss ? '، صور ناقصة ' + miss : '') + '.</div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>المبنى</th><th>النتيجة</th><th>عيوب</th></tr></thead><tbody>' +
+      results.map(function(r){ return '<tr><td>' + esc(r.name||"—") + '</td><td>' + esc(r.res) + '</td><td>' + fmtNum(r.defects||0) + '</td></tr>'; }).join("") +
+      '</tbody></table></div>';
+    renderBuildings(); renderDash(); renderMap();
+    toast("تم الاستيراد", "ok");
+  });
+}
+
+/* ------------------------- 24. النسخة الاحتياطية ------------------------- */
+async function buildBackupObject(){
+  const records = [];
+  for (const r of State.records){ records.push(JSON.parse(JSON.stringify(r))); }
+  const photos = [];
+  const ids = new Set();
+  records.forEach(function(r){
+    (r.defects||[]).forEach(function(d){ if (d.photoId) ids.add(d.photoId); });
+    (r.photos||[]).forEach(function(p){ if (p.photoId) ids.add(p.photoId); });
+  });
+  State.photos.forEach(function(blob, id){ ids.add(id); });
+  for (const id of Array.from(ids)){
+    const blob = State.photos.get(id);
+    if (!blob) continue;
+    photos.push({ photoId:id, type:blob.type||"image/jpeg", data: await blobToDataURL(blob) });
+  }
+  const trash = [];
+  for (const it of State.trash){
+    trash.push({ id:it.id, deletedAt:it.deletedAt, record:it.record,
+      photos: (it.photos||[]).map(function(p){ return { photoId:p.photoId, type:p.blob.type||"image/jpeg" }; }) });
+  }
+  const trashPhotos = [];
+  for (const it of State.trash){
+    for (const p of (it.photos||[])){
+      if (p.blob) trashPhotos.push({ photoId:p.photoId, type:p.blob.type||"image/jpeg", data: await blobToDataURL(p.blob) });
+    }
+  }
+  return {
+    app:"building-eval", version:APP_VERSION, exportedAt:new Date().toISOString(),
+    meta:{ reportCounter: await metaGet("reportCounter",0) },
+    records: records, photos: photos, trash: trash, trashPhotos: trashPhotos,
+    log: State.log.slice(0, 2000)
+  };
+}
+async function exportBackup(){
+  try {
+    toast("جاري تجهيز النسخة…");
+    const obj = await buildBackupObject();
+    const blob = new Blob([JSON.stringify(obj)], { type:"application/json" });
+    const d = new Date();
+    const stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
+    downloadBlob("نسخة-احتياطية-" + stamp + ".bldbak.json", blob);
+    await logChange("backup", "", "", "تصدير نسخة احتياطية كاملة (" + State.records.length + " مبنى، " + obj.photos.length + " صورة)");
+    toast("تم تصدير النسخة", "ok");
+  } catch(e){ toast("تعذر التصدير: " + e.message, "err"); }
+}
+async function applyBackup(obj, mode){
+  if (!obj || obj.app !== "building-eval") throw new Error("الملف مش نسخة احتياطية من المنظومة دي");
+  if (mode === "replace"){
+    await dbClear("records"); await dbClear("photos"); await dbClear("trash");
+    State.records = []; State.trash = []; State.photos.clear(); revokeAllURLs();
+  }
+  const incoming = obj.records || [];
+  let added = 0, updated = 0;
+  for (const r of incoming){
+    const exists = State.records.find(function(x){ return x.id===r.id; });
+    if (exists && mode !== "replace"){ Object.assign(exists, r); await dbPut("records", exists); updated++; }
+    else { State.records.push(r); await dbPut("records", r); added++; }
+  }
+  for (const p of (obj.photos||[])){
+    try {
+      const blob = dataURLtoBlob(p.data);
+      await dbPut("photos", { photoId:p.photoId, blob:blob, recordId:"", category:"defect" });
+      State.photos.set(p.photoId, blob);
+    } catch(e){}
+  }
+  for (const it of (obj.trash||[])){
+    const photos = (it.photos||[]).map(function(p){
+      const found = (obj.trashPhotos||[]).find(function(t){ return t.photoId===p.photoId; });
+      let blob = null;
+      try { blob = found ? dataURLtoBlob(found.data) : null; } catch(e){}
+      return { photoId:p.photoId, blob:blob };
+    }).filter(function(p){ return p.blob; });
+    const item = { id:it.id, record:it.record, deletedAt:it.deletedAt, photos:photos };
+    await dbPut("trash", item);
+    State.trash.push(item);
+  }
+  if (obj.meta && obj.meta.reportCounter){ await metaSet("reportCounter", obj.meta.reportCounter); }
+  if (obj.log && obj.log.length){ await dbBulkPut("changeLog", obj.log); State.log = obj.log.concat(State.log).slice(0,5000); }
+  State.records.sort(function(a,b){ return (b.updatedAt||"").localeCompare(a.updatedAt||""); });
+  await logChange("backup", "", "", "استيراد نسخة احتياطية (" + mode + "): أضيف " + added + "، تحدّث " + updated);
+  renderBuildings(); renderDash(); renderTrash(); renderLog(); renderMap();
+  return { added:added, updated:updated, photos:(obj.photos||[]).length };
+}
+function pickBackupFile(encrypted){
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = encrypted ? ".enc,.bldbak.enc,application/octet-stream" : ".json,.bldbak.json,application/json";
+  inp.addEventListener("change", async function(){
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    try {
+      const text = await f.text();
+      if (encrypted){
+        const obj = JSON.parse(text);
+        askPassword("اكتب كلمة سر النسخة المشفّرة", async function(pass){
+          try {
+            const plain = await decryptBackup(obj, pass);
+            const data = JSON.parse(plain);
+            askBackupMode(data);
+          } catch(e){ toast("كلمة السر غلط أو الملف تالف", "err"); }
+        });
+      } else {
+        const data = JSON.parse(text);
+        askBackupMode(data);
+      }
+    } catch(e){ toast("الملف مش مقروء: " + e.message, "err"); }
+  });
+  inp.click();
+}
+function askBackupMode(data){
+  const n = (data.records||[]).length, ph = (data.photos||[]).length;
+  const html = '<h3>استيراد نسخة احتياطية</h3>' +
+    '<div class="alert info" style="margin-top:8px">الملف فيه ' + fmtNum(n) + ' مبنى و' + fmtNum(ph) + ' صورة، بتاريخ ' + fmtDateTime(data.exportedAt) + '.</div>' +
+    '<p class="muted">«استبدال الكل» بيمسح السجل الحالي ويحط مكانه محتوى الملف. «دمج» بيضيف الجديد ويحدّث الموجود بنفس المعرف.</p>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn danger" id="bk-replace">استبدال الكل</button><button class="btn primary" id="bk-merge">دمج</button><button class="btn" id="bk-cancel">إلغاء</button></div>';
+  openModal(html);
+  $("bk-cancel").addEventListener("click", function(){ closeModal(); });
+  $("bk-replace").addEventListener("click", async function(){
+    closeModal();
+    try { const r = await applyBackup(data, "replace"); toast("تم الاستبدال: " + r.added + " مبنى", "ok"); }
+    catch(e){ toast("تعذر الاستيراد: " + e.message, "err"); }
+  });
+  $("bk-merge").addEventListener("click", async function(){
+    closeModal();
+    try { const r = await applyBackup(data, "merge"); toast("تم الدمج: أضيف " + r.added + "، تحدّث " + r.updated, "ok"); }
+    catch(e){ toast("تعذر الاستيراد: " + e.message, "err"); }
+  });
+}
+
+/* ------------------------- 25. التشفير والقفل ------------------------- */
+function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey); }
+function b64(bytes){
+  let s = "";
+  const arr = new Uint8Array(bytes);
+  for (let i=0;i<arr.length;i++) s += String.fromCharCode(arr[i]);
+  return btoa(s);
+}
+function unb64(str){
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function pbkdf2Bits(password, salt, iterations, bits){
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const buf = await crypto.subtle.deriveBits({ name:"PBKDF2", salt:salt, iterations:iterations, hash:"SHA-256" }, key, bits);
+  return new Uint8Array(buf);
+}
+function sameBytes(a, b){
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i=0;i<a.length;i++) d |= a[i] ^ b[i];
+  return d === 0;
+}
+async function hashPassword(pass, saltB64, iterations){
+  const salt = unb64(saltB64);
+  const bits = await pbkdf2Bits(pass, salt, iterations || 150000, 256);
+  return b64(bits);
+}
+async function exportEncryptedBackup(){
+  if (!hasCrypto()){ toast("التشفير مش متاح في هذا السياق — افتح المنظومة على https أو localhost", "err"); return; }
+  askPassword("كلمة سر النسخة المشفّرة", async function(pass){
+    if (!pass || pass.length < 4){ toast("كلمة السر قصيرة", "err"); return; }
+    try {
+      toast("جاري التشفير…");
+      const obj = await buildBackupObject();
+      const plain = new TextEncoder().encode(JSON.stringify(obj));
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const iter = 200000;
+      const keyBits = await pbkdf2Bits(pass, salt, iter, 256);
+      const key = await crypto.subtle.importKey("raw", keyBits, "AES-GCM", false, ["encrypt"]);
+      const ct = await crypto.subtle.encrypt({ name:"AES-GCM", iv:iv }, key, plain);
+      const payload = { v:1, kdf:"PBKDF2-SHA256", iter:iter, salt:b64(salt), iv:b64(iv), ct:b64(new Uint8Array(ct)) };
+      const blob = new Blob([JSON.stringify(payload)], { type:"application/octet-stream" });
+      const d = new Date();
+      const stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      downloadBlob("نسخة-مشفرة-" + stamp + ".bldbak.enc", blob);
+      await logChange("backup", "", "", "تصدير نسخة مشفّرة");
+      toast("تم تصدير النسخة المشفّرة", "ok");
+    } catch(e){ toast("تعذر التشفير: " + e.message, "err"); }
+  });
+}
+async function decryptBackup(payload, pass){
+  if (!payload || !payload.ct) throw new Error("ملف مشفّر غير صالح");
+  const salt = unb64(payload.salt), iv = unb64(payload.iv), ct = unb64(payload.ct);
+  const keyBits = await pbkdf2Bits(pass, salt, payload.iter || 200000, 256);
+  const key = await crypto.subtle.importKey("raw", keyBits, "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name:"AES-GCM", iv:iv }, key, ct);
+  return new TextDecoder().decode(plain);
+}
+function askPassword(title, cb){
+  const html = '<h3>' + esc(title) + '</h3>' +
+    '<input type="password" id="pw-in" placeholder="كلمة السر" style="margin-top:8px">' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn primary" id="pw-ok">تأكيد</button><button class="btn" id="pw-no">إلغاء</button></div>';
+  openModal(html);
+  $("pw-in").focus();
+  $("pw-no").addEventListener("click", function(){ closeModal(); });
+  $("pw-ok").addEventListener("click", function(){
+    const v = $("pw-in").value;
+    closeModal();
+    cb(v);
+  });
+  $("pw-in").addEventListener("keydown", function(e){ if (e.key === "Enter") $("pw-ok").click(); });
+}
+async function setPassword(){
+  if (!hasCrypto()){ toast("التشفير مش متاح في هذا السياق", "err"); return; }
+  const html = '<h3>تعيين كلمة سر للقفل</h3>' +
+    '<p class="muted" style="margin-bottom:8px">القفل بيمنع فتح المنظومة من الجهاز ده. مش بيشفّر البيانات — التشفير في ملف النسخة الاحتياطية المشفّر.</p>' +
+    '<div class="field"><label>كلمة السر الجديدة</label><input type="password" id="sp-1"></div>' +
+    '<div class="field" style="margin-top:8px"><label>تأكيد كلمة السر</label><input type="password" id="sp-2"></div>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn primary" id="sp-ok">حفظ</button>' +
+    '<button class="btn danger" id="sp-off">إلغاء القفل</button><button class="btn" id="sp-no">إغلاق</button></div>';
+  openModal(html);
+  $("sp-no").addEventListener("click", function(){ closeModal(); });
+  $("sp-ok").addEventListener("click", async function(){
+    const a = $("sp-1").value, b = $("sp-2").value;
+    if (!a || a.length < 4){ toast("كلمة السر 4 حروف على الأقل", "err"); return; }
+    if (a !== b){ toast("كلمتا السر مش متطابقتين", "err"); return; }
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const hash = await pbkdf2Bits(a, salt, 150000, 256);
+    await metaSet("lockSalt", b64(salt));
+    await metaSet("lockHash", b64(hash));
+    closeModal();
+    toast("اتقفلت بكلمة السر", "ok");
+    await logChange("lock", "", "", "تعيين كلمة سر للقفل");
+  });
+  $("sp-off").addEventListener("click", async function(){
+    await metaSet("lockHash", "");
+    await metaSet("lockSalt", "");
+    closeModal();
+    toast("اتلغى القفل");
+  });
+}
+let _idleTimer = null;
+function armIdleLock(){
+  clearTimeout(_idleTimer);
+  _idleTimer = setTimeout(async function(){
+    const has = await metaGet("lockHash","");
+    if (has) lockApp(true);
+  }, 10 * 60 * 1000);
+}
+async function lockApp(silent){
+  const has = await metaGet("lockHash","");
+  if (!has){ if (!silent) toast("مفيش كلمة سر متعينة. اعيّنها من «البيانات والنسخ».", "err"); return; }
+  $("lock-pass").value = "";
+  $("lock-err").textContent = "";
+  $("lock-screen").classList.add("on");
+  setTimeout(function(){ try { $("lock-pass").focus(); } catch(e){} }, 60);
+}
+async function tryUnlock(){
+  const has = await metaGet("lockHash","");
+  if (!has){ $("lock-screen").classList.remove("on"); return; }
+  const salt = await metaGet("lockSalt","");
+  const pass = $("lock-pass").value;
+  if (!pass){ $("lock-err").textContent = "اكتب كلمة السر"; return; }
+  const h = await hashPassword(pass, salt, 150000);
+  if (sameBytes(unb64(h), unb64(has))){
+    $("lock-screen").classList.remove("on");
+    $("lock-pass").value = "";
+    armIdleLock();
+    toast("أهلاً", "ok");
+  } else {
+    $("lock-err").textContent = "كلمة السر غلط";
+    $("lock-pass").value = "";
+  }
+}
+async function forgotPassword(){
+  const html = '<h3>نسيت كلمة السر</h3>' +
+    '<p class="muted">مفيش سيرفر يرجّع كلمة السر. الحل الوحيد إنك تمسح البيانات المحلية من الجهاز ده، وترجع بياناتك من نسخة احتياطية لو معاك.</p>' +
+    '<div class="alert err" style="margin-top:8px">ده هيمسح كل السجلات والصور من المتصفح. مفيش رجوع.</div>' +
+    '<div class="btn-row"><button class="btn danger" id="fp-1">مسح البيانات المحلية</button><button class="btn" id="fp-no">إلغاء</button></div>';
+  openModal(html);
+  $("fp-no").addEventListener("click", function(){ closeModal(); });
+  $("fp-1").addEventListener("click", function(){
+    const h2 = '<h3>تأكيد أخير</h3><p class="muted">اكتب كلمة «مسح» للتأكيد.</p><input id="fp-word" style="margin-top:8px">' +
+      '<div class="btn-row" style="margin-top:10px"><button class="btn danger" id="fp-2">مسح نهائي</button><button class="btn" id="fp-no2">إلغاء</button></div>';
+    openModal(h2);
+    $("fp-no2").addEventListener("click", function(){ closeModal(); });
+    $("fp-2").addEventListener("click", async function(){
+      if (normAr($("fp-word").value) !== "مسح"){ toast("اكتب «مسح»", "err"); return; }
+      await dbClear("records"); await dbClear("photos"); await dbClear("trash"); await dbClear("changeLog"); await dbClear("meta");
+      closeModal();
+      location.reload();
+    });
+  });
+}
+async function renderStorage(){
+  const line = $("storage-line");
+  if (!navigator.storage || !navigator.storage.estimate){ line.textContent = "المتصفح مش بيوفر معلومات المساحة."; return; }
+  try {
+    const est = await navigator.storage.estimate();
+    const used = (est.usage||0) / 1048576, quota = (est.quota||0) / 1048576;
+    line.textContent = "المساحة المستخدمة: " + used.toFixed(1) + " ميجا من " + quota.toFixed(0) + " ميجا — عدد الصور: " + fmtNum(State.photos.size) + " — عدد السجلات: " + fmtNum(State.records.length);
+  } catch(e){ line.textContent = ""; }
+}
+
+/* ------------------------- 26. صفحات التقرير A4 + الطباعة ------------------------- */
+function pageHeadHtml(rec){
+  return '<div class="p-head"><div><b>منظومة التقييم الفني للمباني وحساب المقايسات</b><br>' +
+    'رقم التقرير: ' + esc(rec.reportNo || "—") + '</div>' +
+    '<div style="text-align:left">' + esc(rec.name||"") + '<br>معاينة: ' + fmtDate(rec.inspectionDate) + '</div></div>';
+}
+function pageFootHtml(){
+  return '<div class="p-foot"><span>طُبع: ' + fmtDate(new Date().toISOString()) + ' ' + new Date().toTimeString().slice(0,5) + '</span><span class="pgnum">صفحة</span></div>';
+}
+function kvRow(label, val){
+  return '<div><span>' + esc(label) + ': </span>' + esc(val==null||val===""?"—":val) + '</div>';
+}
+function paginateReport(rec){
+  const meas = document.createElement("div");
+  meas.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;width:210mm";
+  document.body.appendChild(meas);
+  const pages = [];
+  function addPage(){
+    const p = document.createElement("div");
+    p.className = "pdf-page";
+    p.innerHTML = pageHeadHtml(rec) + '<div class="p-body"></div>' + pageFootHtml();
+    meas.appendChild(p);
+    pages.push(p);
+    const body = p.querySelector(".p-body");
+    body.style.height = "calc(297mm - 14mm - 18mm - 16mm)";
+    body.style.overflow = "hidden";
+    return { page:p, body:body };
+  }
+  let cur = addPage();
+  function fits(){ return cur.body.scrollHeight <= cur.body.clientHeight + 2; }
+  function place(el){
+    cur.body.appendChild(el);
+    if (!fits()){ cur.body.removeChild(el); cur = addPage(); cur.body.appendChild(el); return true; }
+    return true;
+  }
+  function addBlock(html){
+    const d = document.createElement("div");
+    d.innerHTML = html;
+    const el = document.createElement("div");
+    while (d.firstChild) el.appendChild(d.firstChild);
+    place(el);
+    return el;
+  }
+  function addTable(headers, rows, widths, footerRows){
+    const t = document.createElement("table");
+    const thead = document.createElement("thead");
+    thead.innerHTML = "<tr>" + headers.map(function(h,i){ return '<th' + (widths&&widths[i]?' style="width:'+widths[i]+'"':'') + '>' + esc(h) + '</th>'; }).join("") + "</tr>";
+    t.appendChild(thead);
+    let tb = document.createElement("tbody");
+    t.appendChild(tb);
+    place(t);
+    rows.forEach(function(r){
+      const tr = document.createElement("tr");
+      if (typeof r === "string"){
+        tr.innerHTML = '<td colspan="' + headers.length + '" style="background:#f1f5f9;font-weight:700">' + r + '</td>';
+      } else {
+        tr.innerHTML = r.map(function(c){ return "<td>" + c + "</td>"; }).join("");
+      }
+      tb.appendChild(tr);
+      if (!fits()){
+        tb.removeChild(tr);
+        cur = addPage();
+        const t2 = document.createElement("table");
+        const th2 = document.createElement("thead");
+        th2.innerHTML = thead.innerHTML;
+        t2.appendChild(th2);
+        tb = document.createElement("tbody");
+        t2.appendChild(tb);
+        cur.body.appendChild(t2);
+        tb.appendChild(tr);
+      }
+    });
+    if (footerRows && footerRows.length){
+      footerRows.forEach(function(f){
+        const tr = document.createElement("tr");
+        tr.className = f.cls || "";
+        tr.innerHTML = f.cells.map(function(c){ return "<td>" + c + "</td>"; }).join("");
+        tb.appendChild(tr);
+      });
+    }
+  }
+
+  const t = boqTotals(rec);
+  const st = statusOf(rec), meta = STATUS_META[st];
+  const reasons = (rec.statusReasons && rec.statusReasons.length) ? rec.statusReasons : classify(rec.defects).reasons;
+  const defs = rec.defects || [];
+
+  /* صفحة 1: الغلاف والبيانات */
+  addBlock('<h2>' + esc(rec.name || "بدون اسم") + '</h2>');
+  addBlock('<div style="margin-bottom:6pt"><span class="p-badge">' + esc(meta.label) + '</span></div>');
+  addBlock('<h3>1. البيانات التعريفية</h3>');
+  addBlock('<div class="p-kv">' +
+    kvRow("الجهة / المصلحة", rec.entity) + kvRow("القطاع", rec.sector) +
+    kvRow("الإدارة المركزية", rec.central) + kvRow("الإدارة العامة", rec.general) +
+    kvRow("المحافظة", rec.gov) + kvRow("جهة الولاية", rec.authority) +
+    kvRow("كود المبنى", rec.code) + kvRow("الإحداثيات", rec.coords) +
+    kvRow("عدد الطوابق", rec.floors) + kvRow("مساحة الدور (م²)", rec.area ? fmtNum(rec.area,2) : "") +
+    kvRow("ارتفاع الدور (م)", rec.height ? fmtNum(rec.height,2) : "") + kvRow("اسم المعاين", rec.inspector) +
+    kvRow("تاريخ المعاينة", fmtDate(rec.inspectionDate)) + kvRow("رقم التقرير", rec.reportNo) +
+    '</div>');
+  if (rec.desc) addBlock('<h3>الوصف العام</h3><div style="font-size:9.4pt">' + esc(rec.desc) + '</div>');
+  addBlock('<h3>2. التصنيف وأسبابه</h3>');
+  addBlock('<div style="font-size:9.4pt;margin-bottom:4pt">' + esc(meta.desc) + '</div>');
+  addBlock('<ul style="font-size:9.4pt;margin:0;padding-inline-start:14pt">' + reasons.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + '</ul>');
+
+  /* العيوب */
+  addBlock('<h3>3. سجل العيوب (' + fmtNum(defs.length) + ')</h3>');
+  if (defs.length){
+    addTable(["م","نوع العيب","الموقع","الشدة","الكمية","ملاحظة"],
+      defs.map(function(d, i){
+        const ty = defectType(d.typeKey);
+        const lbl = (d.typeKey==="other" && d.typeLabel) ? d.typeLabel : ty.label;
+        return [ String(i+1), esc(lbl), esc(d.location||"—"), esc(SEV_LABEL[d.severity||ty.sev]),
+          (d.qty ? fmtNum(d.qty, (d.qty%1?2:0)) + " " + esc(d.unit||"") : "—"), esc(d.note||"—") ];
+      }), ["6%","30%","20%","10%","12%","22%"]);
+  } else {
+    addBlock('<div style="font-size:9.4pt">لا توجد عيوب مسجلة على المبنى.</div>');
+  }
+
+  /* الصور */
+  const withPhotos = defs.filter(function(d){ return d.photoId && State.photos.has(d.photoId); });
+  if (withPhotos.length){
+    addBlock('<h3>4. التوثيق المصوّر (' + fmtNum(withPhotos.length) + ' صورة)</h3>');
+    for (let i=0; i<withPhotos.length; i+=6){
+      const group = withPhotos.slice(i, i+6);
+      const grid = document.createElement("div");
+      grid.className = "p-photos";
+      grid.innerHTML = group.map(function(d){
+        const ty = defectType(d.typeKey);
+        const lbl = (d.typeKey==="other" && d.typeLabel) ? d.typeLabel : ty.label;
+        return '<div class="p-photo"><img src="' + photoURL(d.photoId) + '" alt=""><div class="cap">' + esc(lbl) + (d.location ? " — " + esc(d.location) : "") + '</div></div>';
+      }).join("");
+      place(grid);
+    }
+  }
+
+  /* المقايسة */
+  addBlock('<h3>' + (withPhotos.length ? "5" : "4") + '. المقايسة التقديرية</h3>');
+  if (t.rows.length){
+    let n = 0;
+    const rows = [];
+    let lastCat = null;
+    t.rows.forEach(function(r){
+      if (r.cat !== lastCat){
+        lastCat = r.cat;
+        rows.push('<b>' + esc(r.cat||"بدون قسم") + '</b>');
+      }
+      n++;
+      rows.push([ String(n), esc(r.code), esc(r.name), esc(r.unit), (r.qty == null ? "—" : fmtNum(r.qty, (r.qty%1?2:0))), fmtNum(r.rate), (r.total == null ? "—" : fmtNum(r.total)) ]);
+    });
+    addTable(["م","الكود","البند","الوحدة","الكمية","سعر الوحدة (ج.م)","الإجمالي (ج.م)"],
+      rows, ["5%","10%","40%","8%","10%","13%","14%"]);
+    addTable(["البيان","القيمة (ج.م)"], [
+      ["إجمالي الأعمال", (t.sub == null ? "—" : fmtNum(t.sub))],
+      ['<b>الإجمالي التقديري</b>', '<b>' + (t.grand == null ? "—" : fmtNum(t.grand)) + '</b>']
+    ], ["65%","35%"]);
+    addBlock('<div style="font-size:8.4pt;color:#475569">مرجع الأسعار: ' + esc(BOQ_SOURCE) + ' — الأسعار تقديرية وتخضع لمراجعة الجهة.</div>');
+  } else {
+    addBlock('<div style="font-size:9.4pt">لا توجد بنود مقايسة مسجلة.</div>');
+  }
+
+  /* التوقيعات */
+  addBlock('<h3>التوقيعات</h3>');
+  addBlock('<div class="p-sign"><div>المعاين<br>' + esc(rec.inspector||"") + '</div><div>المراجع الفني</div><div>مدير الإدارة</div></div>');
+
+  /* الترقيم */
+  const total = pages.length;
+  pages.forEach(function(p, i){
+    const el = p.querySelector(".pgnum");
+    if (el) el.textContent = "صفحة " + (i+1) + " من " + total;
+  });
+  const html = pages.map(function(p){ return p.outerHTML; }).join("");
+  meas.remove();
+  return { html: html, count: total };
+}
+function buildAndShowReport(rec){
+  const res = paginateReport(rec);
+  $("pg-wrap").innerHTML = res.html;
+  $("print-root").innerHTML = res.html;
+  $("pg-count").textContent = res.count + " صفحة A4";
+  return res;
+}
+function printReport(){
+  const rec = currentReport();
+  if (!rec){ toast("اختر مبنى الأول", "err"); return; }
+  buildAndShowReport(rec);
+  setTimeout(function(){ window.print(); }, 120);
+}
+
+/* ------------------------- 26ب. استيراد مقايسة من إكسل ------------------------- */
+const BOQ_COLUMNS = [
+  { key:"code", aliases:["كود البند","الكود","كود"] },
+  { key:"cat",  aliases:["القسم","التصنيف","الفئة"] },
+  { key:"name", aliases:["البند","وصف البند","البيان","اسم البند"] },
+  { key:"unit", aliases:["الوحدة"] },
+  { key:"qty",  aliases:["الكمية"] },
+  { key:"rate", aliases:["سعر الوحدة","السعر","سعر"] }
+];
+function boqHeaderMap(headerRow){
+  const map = {};
+  (headerRow||[]).forEach(function(h, i){
+    const nh = normHeader(h);
+    if (!nh) return;
+    BOQ_COLUMNS.forEach(function(col){
+      if (map[col.key] != null) return;
+      if (col.aliases.map(normHeader).indexOf(nh) >= 0) map[col.key] = i;
+    });
+  });
+  return map;
+}
+async function importBoqFile(file, rec){
+  let sheets;
+  if (/\.csv$/i.test(file.name)) sheets = [{ name:"csv", rows: csvToRows(await file.text()) }];
+  else sheets = readXlsx(await file.arrayBuffer());
+  if (!sheets.length) throw new Error("الملف فاضي");
+  let sheet = sheets.find(function(s){ return normAr(s.name).indexOf(normAr("المقايسة")) >= 0; }) || sheets[0];
+  const rows = sheet.rows;
+  if (!rows.length) throw new Error("الشيت فاضي");
+  const map = boqHeaderMap(rows[0]);
+  if (map.name == null && map.code == null) throw new Error("مفيش عمود «البند» ولا «كود البند» في الملف");
+  let cat = "", added = 0, updated = 0;
+  for (let i=1;i<rows.length;i++){
+    const r = rows[i] || [];
+    const get = function(k){ return (map[k]!=null && r[map[k]]!=null) ? r[map[k]] : ""; };
+    const name = String(get("name")).trim();
+    const code = String(get("code")).trim();
+    if (!name && !code) continue;
+    if (get("cat")) cat = String(get("cat")).trim();
+    /* صف عنوان قسم: كود وكمية وسعر فاضيين */
+    if (name && !code && !get("qty") && !get("rate")){ cat = name; continue; }
+    const qtyRaw = get("qty");
+    const qty = (String(qtyRaw).trim() === "") ? "" : parseNumberLoose(qtyRaw);
+    const rate = parseNumberLoose(get("rate"));
+    const catText = cat || "أعمال أخرى";
+    const existing = rec.boq.find(function(b){ return (code && b.code===code) || (!code && b.name===name); });
+    if (existing){ existing.qty = qty; existing.rate = rate; updated++; }
+    else {
+      const it = code ? boqItem(code) : null;
+      rec.boq.push({ code: code || "—", cat: catText, name: name || (it?it.name:""), unit: String(get("unit")).trim() || (it?it.unit:""), qty: qty, rate: rate || (it?it.rate:0) });
+      added++;
+    }
+  }
+  if (!added && !updated) throw new Error("مفيش بنود في الملف");
+  rec.boq = rec.boq;
+  await saveRecord(rec);
+  await logChange("import", rec.id, rec.name, "استيراد مقايسة: أضيف " + added + "، تحدّث " + updated);
+  return { added: added, updated: updated };
+}
+
+/* ------------------------- 27. تصدير المقايسة إكسل ------------------------- */
+function exportBoqExcel(rec){
+  if (!rec){ toast("مفيش مبنى مختار", "err"); return; }
+  const t = boqTotals(rec);
+  const rows = [["م","الكود","القسم","البند","الوحدة","الكمية","سعر الوحدة (ج.م)","الإجمالي (ج.م)"]];
+  let n = 0, lastCat = null;
+  t.rows.forEach(function(r){
+    if (r.cat !== lastCat){ lastCat = r.cat; rows.push(["", "", r.cat, "", "", "", "", ""]); }
+    n++;
+    rows.push([n, r.code, r.cat, r.name, r.unit,
+      (r.qty == null ? "" : {t:"n",v:r.qty}),
+      {t:"n",v:r.rate},
+      (r.total == null ? "" : {t:"n",v:r.total})]);
+  });
+  rows.push([]);
+  rows.push(["", "", "", "إجمالي الأعمال", "", "", "", (t.sub == null ? "" : {t:"n",v:t.sub})]);
+  rows.push(["", "", "", "الإجمالي التقديري", "", "", "", (t.grand == null ? "" : {t:"n",v:t.grand})]);
+  const info = [
+    ["مبنى", rec.name || ""], ["رقم التقرير", rec.reportNo || ""], ["تاريخ المعاينة", rec.inspectionDate || ""],
+    ["المعاين", rec.inspector || ""], ["الحالة", STATUS_META[statusOf(rec)].label], ["مرجع الأسعار", BOQ_SOURCE]
+  ];
+  const blob = buildXlsx([
+    { name:"المقايسة", rows:rows, widths:[6,12,16,58,8,10,16,16] },
+    { name:"بيانات", rows:info, widths:[18,50], boldHeader:false }
+  ]);
+  downloadBlob("مقايسة-" + (rec.name||"مبنى").replace(/[\\\/:*?"<>|]/g,"-").slice(0,40) + ".xlsx", blob);
+  toast("تم تصدير المقايسة", "ok");
+}
+
+/* ------------------------- 28. الخريطة (SVG جوه الملف) ------------------------- */
+const MAP_W = 1000, MAP_H = 900;
+const MAP_BBOX = { lon0:24.55, lon1:37.05, lat0:21.85, lat1:31.80 };
+/* حدود مصر التقريبية (خط ساحلي مبسط) — للتوضيح مش للقياس */
+const EGYPT_OUTLINE = [
+  [25.15,31.56],[26.10,31.55],[27.30,31.35],[28.90,31.10],[29.90,31.20],[30.40,31.45],[31.20,31.48],
+  [31.80,31.52],[32.30,31.26],[33.20,31.20],[34.25,31.22],[34.60,30.90],[34.90,29.49],[34.60,29.10],
+  [34.25,28.60],[34.35,28.10],[34.25,27.72],[33.60,28.20],[33.20,28.55],[32.70,29.05],[32.55,29.97],
+  [32.75,29.10],[33.10,28.35],[33.80,27.25],[33.90,26.75],[34.25,26.10],[34.90,25.07],[34.60,23.10],
+  [35.60,22.20],[34.00,22.00],[25.00,22.00],[24.70,25.00],[24.90,29.00],[25.15,31.56]
+];
+const GOV_POINTS = [
+  ["القاهرة",30.04,31.24],["الجيزة",30.01,31.21],["الإسكندرية",31.20,29.92],["الدقهلية",31.04,31.38],
+  ["البحر الأحمر",27.26,33.81],["البحيرة",31.03,30.47],["الفيوم",29.31,30.84],["الغربية",30.79,31.00],
+  ["الإسماعيلية",30.60,32.27],["المنوفية",30.55,31.01],["المنيا",28.10,30.75],["القليوبية",30.46,31.18],
+  ["الوادي الجديد",25.44,30.55],["السويس",29.97,32.53],["أسوان",24.09,32.90],["أسيوط",27.18,31.18],
+  ["بني سويف",29.07,31.10],["بورسعيد",31.26,32.30],["دمياط",31.42,31.81],["الشرقية",30.59,31.50],
+  ["جنوب سيناء",28.24,33.62],["كفر الشيخ",31.11,30.94],["مطروح",31.35,27.24],["الأقصر",25.69,32.64],
+  ["قنا",26.16,32.72],["شمال سيناء",31.13,33.80],["حلوان",29.85,31.33]
+];
+function mapProject(lat, lon){
+  const x = (lon - MAP_BBOX.lon0) / (MAP_BBOX.lon1 - MAP_BBOX.lon0) * MAP_W;
+  const y = (MAP_BBOX.lat1 - lat) / (MAP_BBOX.lat1 - MAP_BBOX.lat0) * MAP_H;
+  return [x, y];
+}
+function parseCoords(text){
+  if (!text) return null;
+  const nums = String(text).replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }).match(/-?\d+(\.\d+)?/g);
+  if (!nums || nums.length < 2) return null;
+  let a = parseFloat(nums[0]), b = parseFloat(nums[1]);
+  if (Math.abs(a) > 90 || Math.abs(b) > 180) return null;
+  /* لو الأول خط طول (أكبر من 60) اقلبهم */
+  if (a > 60 && b <= 60) return { lat:b, lon:a };
+  return { lat:a, lon:b };
+}
+const MapState = { vw:MAP_W, cx:MAP_W/2, cy:MAP_H/2, sel:null, q:"", status:"" };
+function mapApplyViewBox(){
+  const vh = MapState.vw * (MAP_H / MAP_W);
+  const x = MapState.cx - MapState.vw/2, y = MapState.cy - vh/2;
+  $("map-svg").setAttribute("viewBox", x + " " + y + " " + MapState.vw + " " + vh);
+}
+function mapInit(){
+  if ($("map-egypt").getAttribute("d")) return;
+  const d = EGYPT_OUTLINE.map(function(p, i){
+    const q = mapProject(p[1], p[0]);
+    return (i? "L":"M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+  }).join(" ") + " Z";
+  $("map-egypt").setAttribute("d", d);
+  let grid = "";
+  for (let lon=25; lon<=37; lon+=2){ const a = mapProject(MAP_BBOX.lat1, lon), b = mapProject(MAP_BBOX.lat0, lon);
+    grid += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; }
+  for (let lat=22; lat<=32; lat+=2){ const a = mapProject(lat, MAP_BBOX.lon0), b = mapProject(lat, MAP_BBOX.lon1);
+    grid += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; }
+  $("map-grid").innerHTML = grid;
+  $("map-govs").innerHTML = GOV_POINTS.map(function(g){
+    const p = mapProject(g[1], g[2]);
+    return '<circle class="map-gov" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.2"></circle>' +
+      '<text class="map-gov-lbl" x="' + (p[0]+4).toFixed(1) + '" y="' + (p[1]+3).toFixed(1) + '">' + esc(g[0]) + '</text>';
+  }).join("");
+  mapBindPanZoom();
+}
+function mapColor(st){
+  return { structural:"#dc2626", urgent:"#ea580c", moderate:"#ca8a04", good:"#059669", unknown:"#64748b" }[st] || "#64748b";
+}
+function mapVisibleRecords(){
+  const q = normAr(MapState.q);
+  return State.records.filter(function(r){
+    if (!parseCoords(r.coords)) return false;
+    if (MapState.status && statusOf(r) !== MapState.status) return false;
+    if (q){
+      const hay = normAr([r.name,r.gov,r.sector,r.reportNo,r.entity].join(" "));
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function mapUnit(){
+  /* نسبة وحدات الـ SVG للبكسل على الشاشة: نستخدمها عشان النقط تفضل بحجم ثابت */
+  const svg = $("map-svg");
+  const px = (svg && svg.clientWidth) ? svg.clientWidth : 640;
+  return MapState.vw / px;
+}
+function renderMap(){
+  if (!$("map-svg")) return;
+  mapInit();
+  const u = mapUnit();
+  Array.from(document.querySelectorAll("#map-govs .map-gov-lbl")).forEach(function(t){
+    t.style.display = (MapState.vw <= 640 ? "" : "none");
+    t.setAttribute("font-size", (9*u).toFixed(2));
+    t.setAttribute("stroke-width", (2.4*u).toFixed(2));
+  });
+  Array.from(document.querySelectorAll("#map-govs .map-gov")).forEach(function(c){
+    c.setAttribute("r", (2.2*u).toFixed(2));
+  });
+  const list = mapVisibleRecords();
+  const noCoords = State.records.length - State.records.filter(function(r){ return !!parseCoords(r.coords); }).length;
+  $("map-count").textContent = fmtNum(list.length);
+  $("map-markers").innerHTML = list.map(function(r){
+    const c = parseCoords(r.coords);
+    const p = mapProject(c.lat, c.lon);
+    const st = statusOf(r);
+    const rr = (MapState.sel===r.id ? 9 : 6.5) * u;
+    return '<circle class="map-marker' + (MapState.sel===r.id?' sel':'') + '" data-mid="' + esc(r.id) + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) +
+      '" r="' + rr.toFixed(2) + '" fill="' + mapColor(st) + '"><title>' + esc(r.name||"") + '</title></circle>';
+  }).join("");
+  Array.from($("map-markers").querySelectorAll("[data-mid]")).forEach(function(c){
+    c.addEventListener("click", function(ev){ ev.stopPropagation(); selectMapBuilding(c.getAttribute("data-mid"), true); });
+  });
+  const nc = $("map-nocoords");
+  if (noCoords > 0){ nc.style.display = "block"; nc.textContent = fmtNum(noCoords) + " مبنى بدون إحداثيات — مش ظاهر على الخريطة"; }
+  else nc.style.display = "none";
+  const sel = $("map-status");
+  if (sel && sel.options.length < 2){
+    sel.innerHTML = '<option value="">كل الحالات</option>' + Object.keys(STATUS_META).map(function(k){
+      return '<option value="' + k + '">' + esc(STATUS_META[k].short) + '</option>';
+    }).join("");
+  }
+  $("map-list").innerHTML = list.length ? list.map(function(r){
+    const st = statusOf(r), t = boqTotals(r);
+    return '<div class="rec" data-mid="' + esc(r.id) + '"><div class="r-top"><div style="min-width:0">' +
+      '<div class="r-name">' + esc(r.name||"بدون اسم") + '</div>' +
+      '<div class="r-meta">' + esc(r.gov||"بدون محافظة") + ' — ' + fmtDate(r.inspectionDate) + ' — ' + fmtNum((r.defects||[]).length) + ' عيب</div>' +
+      '<div class="r-money">' + money(t.grand) + '</div></div><span class="badge ' + st + '">' + esc(STATUS_META[st].short) + '</span></div>' +
+      '<div class="r-acts"><button class="btn sm" data-mid="' + esc(r.id) + '">على الخريطة</button>' +
+      '<button class="btn sm primary" data-open="' + esc(r.id) + '">التقرير الفني</button></div></div>';
+  }).join("") : '<div class="empty">مفيش مباني بإحداثيات مطابقة. ضيف إحداثيات للمبنى من «تعديل».</div>';
+  Array.from($("map-list").querySelectorAll("[data-mid]")).forEach(function(b){
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); selectMapBuilding(b.getAttribute("data-mid"), true); });
+  });
+  Array.from($("map-list").querySelectorAll("[data-open]")).forEach(function(b){
+    b.addEventListener("click", function(ev){ ev.stopPropagation(); openReportFor(b.getAttribute("data-open")); });
+  });
+  if (MapState.sel && !list.some(function(r){ return r.id===MapState.sel; })) hideMapPop();
+}
+function selectMapBuilding(id, zoom){
+  const r = State.records.find(function(x){ return x.id===id; });
+  if (!r) return;
+  MapState.sel = id;
+  const c = parseCoords(r.coords);
+  if (c && zoom){
+    const p = mapProject(c.lat, c.lon);
+    MapState.vw = 320;
+    MapState.cx = p[0]; MapState.cy = p[1];
+    mapApplyViewBox();
+  }
+  renderMap();
+  if (c) showMapPop(r);
+}
+function showMapPop(r){
+  const c = parseCoords(r.coords);
+  if (!c) return;
+  const p = mapProject(c.lat, c.lon);
+  const svg = $("map-svg");
+  const pt = svg.createSVGPoint(); pt.x = p[0]; pt.y = p[1];
+  const m = svg.getScreenCTM();
+  const wrapRect = $("map-wrap").getBoundingClientRect();
+  let sx = 0, sy = 0;
+  if (m){ const sp = pt.matrixTransform(m); sx = sp.x - wrapRect.left; sy = sp.y - wrapRect.top; }
+  const st = statusOf(r), t = boqTotals(r);
+  const pop = $("map-pop");
+  pop.innerHTML = '<div class="mp-top"><div class="mp-name">' + esc(r.name||"بدون اسم") + '</div>' +
+    '<button class="mp-x" id="mp-close" aria-label="إغلاق">×</button></div>' +
+    '<div class="mp-meta">' + esc(r.gov||"بدون محافظة") + ' — ' + fmtDate(r.inspectionDate) + '</div>' +
+    '<div style="margin-bottom:5px"><span class="badge ' + st + '">' + esc(STATUS_META[st].short) + '</span></div>' +
+    '<div class="mp-meta">' + fmtNum((r.defects||[]).length) + ' عيب — ' + money(t.grand) + '</div>' +
+    '<div class="mp-acts"><button class="btn sm primary" id="mp-report">التقرير الفني</button>' +
+    '<a class="btn sm" id="mp-maps" href="' + gmapsUrl(c) + '" target="_blank" rel="noopener noreferrer">خرائط جوجل</a></div>';
+  pop.style.display = "block";
+  pop.style.left = "0px"; pop.style.top = "0px";
+  const w = pop.offsetWidth || 220, h = pop.offsetHeight || 120;
+  const pad = 8;
+  let left = sx + 14, top = sy - h/2;
+  if (left + w > wrapRect.width - pad) left = sx - w - 14;
+  left = Math.max(pad, Math.min(left, wrapRect.width - w - pad));
+  top = Math.max(pad, Math.min(top, wrapRect.height - h - pad));
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+  $("mp-close").addEventListener("click", hideMapPop);
+  $("mp-report").addEventListener("click", function(){ openReportFor(r.id); });
+}
+function hideMapPop(){ const p = $("map-pop"); if (p){ p.style.display = "none"; p.innerHTML = ""; } MapState.sel = null; }
+function gmapsUrl(c){ return "https://www.google.com/maps?q=" + c.lat.toFixed(6) + "," + c.lon.toFixed(6); }
+function openReportFor(id){
+  State.reportId = id;
+  hideMapPop();
+  showView("report");
+  setTimeout(function(){ buildAndShowReport(currentReport()); }, 60);
+}
+function mapBindPanZoom(){
+  const svg = $("map-svg");
+  let dragging = false, lastX = 0, lastY = 0;
+  svg.addEventListener("pointerdown", function(e){
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    svg.classList.add("dragging");
+    try { svg.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  svg.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    const rect = svg.getBoundingClientRect();
+    const vh = MapState.vw * (MAP_H / MAP_W);
+    const scale = Math.min(rect.width / MapState.vw, rect.height / vh);
+    const dx = (e.clientX - lastX) / (scale || 1);
+    const dy = (e.clientY - lastY) / (scale || 1);
+    MapState.cx -= dx; MapState.cy -= dy;
+    lastX = e.clientX; lastY = e.clientY;
+    mapApplyViewBox();
+  });
+  function endDrag(){ dragging = false; svg.classList.remove("dragging"); }
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  svg.addEventListener("pointerleave", endDrag);
+  svg.addEventListener("wheel", function(e){
+    e.preventDefault();
+    const k = e.deltaY > 0 ? 1.18 : 0.85;
+    MapState.vw = Math.min(MAP_W*1.4, Math.max(40, MapState.vw * k));
+    mapApplyViewBox();
+  }, { passive:false });
+}
+function mapZoom(f){
+  MapState.vw = Math.min(MAP_W*1.4, Math.max(40, MapState.vw * f));
+  mapApplyViewBox();
+}
+function mapReset(){
+  MapState.vw = MAP_W; MapState.cx = MAP_W/2; MapState.cy = MAP_H/2; MapState.sel = null;
+  mapApplyViewBox(); hideMapPop(); renderMap();
+}
+
+/* ------------------------- 29. الأحداث والتشغيل ------------------------- */
+function bindEvents(){
+  Array.from(document.querySelectorAll(".tab")).forEach(function(t){
+    t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+  });
+  Array.from(document.querySelectorAll("[data-goto]")).forEach(function(b){
+    b.addEventListener("click", function(){ showView(b.getAttribute("data-goto")); });
+  });
+  on("dash-start","click", function(){ showView("buildings"); setTimeout(function(){ startNew(); }, 60); });
+  on("btn-new-building","click", startNew);
+  on("btn-export-register","click", exportRegister);
+  on("btn-cancel-form","click", backToList);
+  on("btn-cancel-form-2","click", backToList);
+  on("btn-save-building","click", saveBuilding);
+  on("btn-add-defect","click", function(){
+    collectDefects();
+    State.draftDefects.push({ id:uid("def"), typeKey:"moderate_paint", typeLabel:"", location:"", severity:"moderate", qty:0, unit:"م2", note:"", photoId:"" });
+    renderDefectEditor(); renderLiveStatus();
+  });
+  on("flt-q","input", function(){ State.filters.q = $("flt-q").value; renderBuildings(); });
+  on("flt-status","change", function(){ State.filters.status = $("flt-status").value; renderBuildings(); });
+  on("flt-gov","change", function(){ State.filters.gov = $("flt-gov").value; renderBuildings(); });
+  on("flt-sector","change", function(){ State.filters.sector = $("flt-sector").value; renderBuildings(); });
+  on("dash-refresh","click", function(){ renderDash(); toast("تم التحديث"); });
+
+  on("rep-select","change", function(){ State.reportId = $("rep-select").value; renderReport(); });
+  on("btn-print","click", printReport);
+  on("btn-preview","click", function(){ const r = currentReport(); if (r){ buildAndShowReport(r); } });
+  on("btn-rep-edit","click", function(){ if (State.reportId) startEdit(State.reportId); });
+  on("btn-suggest-boq","click", async function(){
+    const rec = currentReport(); if (!rec) return;
+    const sug = suggestBoq(rec);
+    if (!sug.length){ toast("مفيش بنود مقترحة — العيوب دي محتاجة معاينة إنشائية أو ملهاش بند في الكتالوج", "err"); return; }
+    let added = 0;
+    sug.forEach(function(s){
+      const ex = rec.boq.find(function(b){ return b.code===s.code; });
+      if (ex){ ex.qty = (Number(ex.qty)||0) + s.qty; }
+      else { rec.boq.push(s); added++; }
+    });
+    await saveRecord(rec);
+    await logChange("update", rec.id, rec.name, "إضافة بنود مقترحة من العيوب (" + added + ")");
+    renderBoqEditor(rec); renderReport();
+    toast("اتضاف " + added + " بند مقترح", "ok");
+  });
+  on("btn-export-boq","click", function(){ exportBoqExcel(currentReport()); });
+  on("btn-add-boq","click", openCatalogPicker);
+  on("btn-add-boq-custom","click", addCustomBoq);
+  on("btn-import-boq","click", function(){ const f=$("boq-file"); if(f){ f.value=""; f.click(); } });
+  on("boq-file","change", async function(ev){
+    const file = ev.target.files && ev.target.files[0];
+    const rec = currentReport();
+    if (!file || !rec) return;
+    try { const r = await importBoqFile(file, rec); renderBoqEditor(rec); renderReport(); toast("المقايسة: أضيف " + r.added + "، تحدّث " + r.updated, "ok"); }
+    catch(e){ toast("تعذر قراءة المقايسة: " + e.message, "err"); }
+  });
+
+  on("btn-backup-export","click", exportBackup);
+  on("btn-backup-import","click", function(){ pickBackupFile(false); });
+  on("btn-backup-enc","click", exportEncryptedBackup);
+  on("btn-backup-dec","click", function(){ pickBackupFile(true); });
+  on("btn-template","click", downloadIntakeTemplate);
+  on("btn-intake-import","click", openIntake);
+  on("intake-files","change", handleIntakeFiles);
+  on("btn-import-register","click", openRegisterImport);
+  on("register-file","change", handleRegisterFile);
+  on("btn-set-pass","click", setPassword);
+  on("btn-clear-all","click", askClearAll);
+
+  on("log-filter","change", renderLog);
+
+  on("map-zoomin","click", function(){ mapZoom(0.75); });
+  on("map-zoomout","click", function(){ mapZoom(1.35); });
+  on("map-reset","click", mapReset);
+  on("map-q","input", function(){ MapState.q = $("map-q").value; renderMap(); });
+  on("map-status","change", function(){ MapState.status = $("map-status").value; renderMap(); });
+
+  on("btn-lock","click", function(){ lockApp(false); });
+  on("lock-enter","click", tryUnlock);
+  on("lock-pass","keydown", function(e){ if (e.key === "Enter") tryUnlock(); });
+  on("lock-forgot","click", forgotPassword);
+
+  Array.from(document.querySelectorAll(".modal")).forEach(function(m){
+    m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("on"); });
+  });
+  ["click","keydown","pointerdown","touchstart"].forEach(function(ev){
+    document.addEventListener(ev, function(){ if ($("lock-screen").classList.contains("on") === false) armIdleLock(); }, { passive:true });
+  });
+  window.addEventListener("beforeunload", function(){ revokeAllURLs(); });
+  let _rsz = null;
+  window.addEventListener("resize", function(){ clearTimeout(_rsz); _rsz = setTimeout(function(){ if (State.view==="map") renderMap(); }, 180); });
+}
+function backToList(){
+  $("bld-form").classList.add("hidden");
+  $("bld-list-card").classList.remove("hidden");
+  State.editId = null; State.draftDefects = []; State.draftBoq = [];
+  renderBuildings();
+}
+async function askClearAll(){
+  if (!State.records.length){ toast("السجل فاضي", "err"); return; }
+  const html = '<h3>تفريغ السجل</h3>' +
+    '<p class="muted">' + fmtNum(State.records.length) + ' مبنى هيتنقلوا للمحذوفات بصورهم ومقايساتهم. تقدر ترجّعهم من تبويب «المحذوفات».</p>' +
+    '<div class="btn-row" style="margin-top:10px"><button class="btn danger" id="ca-ok">تفريغ</button><button class="btn" id="ca-no">إلغاء</button></div>';
+  openModal(html);
+  $("ca-no").addEventListener("click", function(){ closeModal(); });
+  $("ca-ok").addEventListener("click", async function(){
+    closeModal();
+    const ids = State.records.map(function(r){ return r.id; });
+    for (const id of ids){ await doDelete(id); }
+    await logChange("clear", "", "", "تفريغ السجل (" + ids.length + " مبنى) إلى المحذوفات");
+    renderBuildings(); renderDash(); renderMap(); renderTrash();
+    toast("اتنقل الكل للمحذوفات", "ok");
+  });
+}
+
+async function init(){
+  bindEvents();
+  try {
+    await loadAll();
+  } catch(e){
+    document.body.insertAdjacentHTML("afterbegin", '<div class="alert err" style="margin:10px">تعذر فتح قاعدة البيانات المحلية: ' + esc(e.message) + '</div>');
+  }
+  if (navigator.storage && navigator.storage.persist){
+    try { navigator.storage.persist(); } catch(e){}
+  }
+  renderDash();
+  fillSelects();
+  mapInit();
+  renderMap();
+  renderStorage();
+  const has = await metaGet("lockHash","");
+  if (has) $("lock-screen").classList.add("on");
+  armIdleLock();
+}
+init();
+</script>
+</body>
+</html>
